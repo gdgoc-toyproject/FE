@@ -1,0 +1,181 @@
+
+.home {
+  width: 100%;
+}
+
+/* 메인 소개 영역 */
+.hero {
+  min-height: 560px;
+  padding: 100px 10%;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    120deg,
+    #ffffff 50%,
+    #f5f0fa 100%
+  );
+}
+
+.hero-content {
+  max-width: 700px;
+}
+
+.hero-label {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--primary-dark);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero-content h1 {
+  margin: 0 0 24px;
+  font-size: 48px;
+  line-height: 1.4;
+  letter-spacing: -2px;
+}
+
+.hero-content p {
+  margin-bottom: 32px;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* 메인 버튼 */
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.primary-button {
+  color: #ffffff;
+  background: var(--primary-dark);
+}
+
+.primary-button:hover {
+  background: #735596;
+}
+
+.secondary-button {
+  color: var(--primary-dark);
+  background: #ffffff;
+  border: 1px solid var(--border);
+}
+
+.secondary-button:hover {
+  background: var(--primary-light);
+}
+
+/* 서비스 이용 방법 영역 */
+.how-it-works {
+  padding: 90px 8%;
+  background: #ffffff;
+}
+
+.section-heading {
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+.section-heading span {
+  color: var(--primary-dark);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  margin: 16px 0 12px;
+  font-size: 30px;
+}
+
+.section-heading p {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+/* 이용 방법 카드 */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.step-card {
+  padding: 32px 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #ffffff;
+  transition: 0.2s;
+}
+
+.step-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.step-card span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  color: var(--primary-dark);
+  background: var(--primary-light);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.step-card h3 {
+  margin: 0 0 12px;
+  color: var(--text-h);
+  font-size: 19px;
+}
+
+.step-card p {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* 모바일 화면 */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 480px;
+    padding: 64px 24px;
+  }
+
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .how-it-works {
+    padding: 64px 24px;
+  }
+
+  .section-heading h2 {
+    font-size: 24px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}

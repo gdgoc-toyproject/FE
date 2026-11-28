@@ -1,0 +1,27 @@
+
+.common-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  color: var(--text);
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.common-input::placeholder {
+  color: var(--text-muted);
+}
+
+.common-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(167, 139, 201, 0.12);
+}
+
+.common-input:disabled {
+  background: var(--bg-soft);
+  cursor: not-allowed;
+}

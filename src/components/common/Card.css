@@ -1,0 +1,13 @@
+
+.common-card {
+  padding: 32px 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #ffffff;
+  transition: 0.2s;
+}
+
+.common-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
