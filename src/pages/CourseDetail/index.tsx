@@ -1,21 +1,30 @@
-import { Link, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 function CourseDetail() {
-  const { id } = useParams();
+  const navigate = useNavigate();
 
   return (
-    <main>
-      <h1>교양 과목 상세 정보</h1>
+    <main className="screen gray">
+      <div className="nav">
+        <button onClick={() => navigate(-1)}>‹</button>
+        <b>과목 상세 정보</b>
+      </div>
 
-      <section>
-        <h2>과목 번호: {id}</h2>
-        <p>과목명: 창의적 사고와 문제 해결</p>
-        <p>과목 소개: 창의적인 아이디어를 탐구하고 문제 해결 능력을 기르는 과목입니다.</p>
+      <h1>심리학의 이해</h1>
+
+      <p>김성신 교수 · 02분반 · 3학점</p>
+
+      <section className="panel">
+        <h2>적합도 92%</h2>
+        <p>나의 학습 성향과 잘 맞는 과목이에요.</p>
       </section>
 
-      <Link to="/recommendation">
-        추천 과목 목록으로 돌아가기
-      </Link>
+      <section className="panel">
+        <h2>이 과목이 맞는 이유</h2>
+        <p>✓ 개인 보고서 중심으로 평가해요.</p>
+        <p>✓ 팀 과제가 없어요.</p>
+        <p>✓ 관심 분야와 일치해요.</p>
+      </section>
     </main>
   );
 }
