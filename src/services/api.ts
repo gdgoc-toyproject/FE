@@ -1,0 +1,38 @@
+import axios from "axios";
+
+const api = axios.create({
+  baseURL: "https://3.24.238.193",
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
+
+// API 요청 시 로그인 토큰 자동 전달
+api.interceptors.request.use((config) => {
+  const accessToken = sessionStorage.getItem("accessToken");
+
+  if (
+    accessToken &&
+    config.url !== "/api/v1/auth/login" &&
+    config.url !== "/api/v1/auth/signup"
+  ) {
+    config.headers.Authorization = `Bearer ${accessToken}`;
+  }
+
+  return config;
+});
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (
+      error.response?.status === 401 &&
+      error.config?.url !== "/api/v1/auth/login" &&
+      error.config?.url !== "/api/v1/auth/signup"
+    ) {
+      console.warn("인증에 실패했습니다.");
+    }
+
+    return Promise.reject(error);
+  }
+);
+export default api;

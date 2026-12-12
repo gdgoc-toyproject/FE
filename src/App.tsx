@@ -1,5 +1,29 @@
+
 import { useState, useEffect } from 'react';
 import './App.css';
+import Signup from './pages/Signup';
+import Login from './pages/Login';
+import Survey from './pages/Survey';
+import {
+  getInterests,
+  updateInterests
+} from './services/interest';
+import {
+  saveSurveyAnswers,
+  analyzeProfile,
+  getLatestProfile
+} from './services/survey';
+
+import {
+  createRecommendation,
+  getRecommendation
+} from './services/recommendation';
+import {
+  getCourseDetail,
+  getCourseSections,
+  getSectionDetail,
+  getCourseReviews
+} from './services/course';
 
 const fields = [
   '심리', '철학', '경제', '역사',
@@ -8,63 +32,12 @@ const fields = [
   '체육', 'IT·코딩', '법·정치', '음악'
 ];
 
-const options = [
-  '전혀 아니에요',
-  '아닌 편이에요',
-  '보통이에요',
-  '그런 편이에요',
-  '매우 그래요'
-];
 
-const questions = [
-  '수업 시간에 나의 의견을 말하는 것이 즐거워요.',
-  '사람들 앞에서 발표하는 것이 편해요.',
-  '토론을 통해 생각을 정리하는 것이 좋아요.',
-  '수업 중 적극적으로 질문하는 편이에요.',
-  '발표가 있는 수업을 선호해요.',
-  '팀원들과 함께 공부하는 것이 좋아요.',
-  '역할을 나누어 과제를 하는 것이 편해요.',
-  '다른 사람과 의견을 나누는 것이 즐거워요.',
-  '팀 프로젝트에 적극적으로 참여해요.',
-  '혼자보다 함께 공부하는 것이 좋아요.',
-  '시험보다 보고서로 평가받는 것이 좋아요.',
-  '개인 과제를 하는 것이 편해요.',
-  '꾸준히 과제를 제출하는 방식이 좋아요.',
-  '프로젝트에서 실력을 발휘하는 편이에요.',
-  '시험보다 과제 중심 수업을 선호해요.',
-  '직접 실습하며 배우는 것이 좋아요.',
-  '체험 활동이 있는 수업을 선호해요.',
-  '직접 만들어 보면서 배우는 것이 편해요.',
-  '실제 사례를 통해 이해하는 것이 좋아요.',
-  '실습 중심 수업에 더 집중할 수 있어요.'
-];
 
-const courses = [
-  {
-    name: '심리학의 이해',
-    professor: '김성신',
-    info: '02분반 · 3학점',
-    score: 92,
-    reason: '개인 과제 중심이라 혼자 깊게 파고드는 내 성향과 잘 맞아요.',
-    warning: '중간고사 비중 40%'
-  },
-  {
-    name: '미디어와 사회',
-    professor: '이수정',
-    info: '01분반 · 2학점',
-    score: 87,
-    reason: '관심 분야와 같고, 발표 없이 보고서로 평가해요.',
-    warning: '읽기 자료가 많은 편이에요'
-  },
-  {
-    name: '현대시 산책',
-    professor: '박민영',
-    info: '01분반 · 3학점',
-    score: 81,
-    reason: '이론을 차근차근 설명해 주는 녹화 강의예요.',
-    warning: '매주 수시퀴즈가 한 번 있어요'
-  }
-];
+
+  
+
+
 
 const images = import.meta.glob(
   './assets/*.png',
@@ -89,19 +62,269 @@ function Animal({ name }: { name: string }) {
 
 function App() {
   const [page, setPage] = useState('home');
-  const [interests, setInterests] = useState<string[]>([]);
-  const [question, setQuestion] = useState(0);
-  const [answers, setAnswers] = useState<number[]>([]);
-  const [progress, setProgress] = useState(0);
-  const [courseIndex, setCourseIndex] = useState(0);
-  const [saved, setSaved] = useState<number[]>([]);
-  const [sort, setSort] = useState(0);
 
-  const course = courses[courseIndex];
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    Boolean(sessionStorage.getItem('accessToken'))
+  );
+
+  const [nickname, setNickname] = useState(
+    sessionStorage.getItem('nickname') || ''
+  );
+
+ const [interests, setInterests] = useState<string[]>([]);
+
+const [profile, setProfile] = useState<{
+  profileId: number;
+  answerId: number;
+  userId: number;
+  profileData: {
+    scores: Record<string, number>;
+    levels: Record<string, string>;
+    weights: Record<string, number>;
+    avoidances: string[];
+  };
+  summary: string | null;
+  analyzedAt: string;
+} | null>(null);
+  const [interestLoading, setInterestLoading] = useState(false);
+  const [interestSaving, setInterestSaving] = useState(false);
+  const [interestError, setInterestError] = useState('');
+  
+  const [progress, setProgress] = useState(0);
+  
+  const [saved, setSaved] = useState<number[]>([]);
+
+  const [recommendedCourses, setRecommendedCourses] = useState<{
+  recommendationItemId: number;
+  courseId: number;
+  courseName: string;
+  sectionId: number | null;
+  sectionNumber: number | null;
+  professorId: number;
+  professorName: string;
+  courseAnalysisId: number;
+  matchScore: number;
+  rankOrder: number;
+  reason: string;
+  cautions: string[];
+}[]>([]);
+
+const [recommendationLoading, setRecommendationLoading] = useState(false);
+const [recommendationError, setRecommendationError] = useState('');
+const [selectedCourse, setSelectedCourse] = useState<
+  (typeof recommendedCourses)[number] | null
+>(null);
+const [courseDetail, setCourseDetail] = useState<{
+  courseId: number;
+  courseCode: string;
+  courseName: string;
+  category: string;
+  credits: number;
+  description: string | null;
+  averageRating: number | null;
+  reviewCount: number;
+} | null>(null);
+
+const [detailLoading, setDetailLoading] = useState(false);
+const [detailError, setDetailError] = useState('');
+const [courseAnalysis, setCourseAnalysis] = useState<{
+  courseAnalysisId: number;
+  courseId: number;
+  sectionId: number | null;
+  professorId: number | null;
+  analysisScope: string;
+  reviewCount: number;
+  analyzedReviewCount: number;
+  insufficientData: boolean;
+  scores: Record<string, number | null>;
+  avoidanceCounts: Record<string, number | null>;
+  featureStatics: Record<string, {
+    category: string;
+    mention_count: number;
+    present_count: number;
+    absent_count: number;
+    frequency_distribution: Record<string, number>;
+    value_distribution: Record<string, number>;
+  }>;
+  analyzedAt: string;
+} | null>(null);
+const [sections, setSections] = useState<{
+  sectionId: number;
+  courseId: number;
+  professorId: number;
+  professorName: string;
+  sectionNumber: number;
+  year: number;
+  semester: string;
+}[]>([]);
+ 
+ const [reviews, setReviews] = useState<{
+  reviewId: number;
+  courseId: number;
+  sectionId: number | null;
+  professorId: number;
+  professorName: string;
+  content: string;
+  rating: number | null;
+  createdAt: string;
+  updatedAt: string;
+}[]>([]);
 
   function go(next: string) {
     setPage(next);
     window.scrollTo(0, 0);
+  }
+
+  // 프로필 만들기 버튼
+   async function loadLatestProfile() {
+  try {
+    const result = await getLatestProfile();
+
+    if (result.success && result.data?.profileData) {
+      setProfile(result.data);
+      console.log('기존 성향 프로필 조회 성공');
+      go('result');
+    } else {
+      go('interest');
+    }
+  } catch (error) {
+    console.error('성향 프로필 조회 실패:', error);
+    go('interest');
+  }
+}
+
+function startProfile() {
+  if (isLoggedIn) {
+    void loadLatestProfile();
+  } else {
+    go('login');
+  }
+}
+  // 로그인 성공 처리
+ function handleLoginSuccess() {
+  setIsLoggedIn(true);
+  setNickname(sessionStorage.getItem('nickname') || '');
+  void loadLatestProfile();
+}
+
+  // 로그아웃 처리
+  function handleLogout() {
+    sessionStorage.removeItem('accessToken');
+    sessionStorage.removeItem('nickname');
+
+    setIsLoggedIn(false);
+    setNickname('');
+    setInterests([]);
+    setProfile(null);
+    setRecommendedCourses([]);
+setSelectedCourse(null);
+setCourseDetail(null);
+setSections([]);
+setReviews([]);
+setCourseAnalysis(null);
+
+setRecommendationLoading(false);
+setRecommendationError('');
+setDetailLoading(false);
+setDetailError('');
+    setInterestError('');
+    setInterestLoading(false);
+    setInterestSaving(false);
+    
+    setProgress(0);
+    
+    setSaved([]);
+   
+
+    go('home');
+  }
+
+  // 기존 관심 분야 불러오기
+  useEffect(() => {
+    if (page !== 'interest' || !isLoggedIn) return;
+
+    let active = true;
+
+    async function loadInterests() {
+      setInterestLoading(true);
+      setInterestError('');
+
+      try {
+        const result = await getInterests();
+
+        if (!active) return;
+
+        if (result.success && Array.isArray(result.data?.interests)) {
+          setInterests(result.data.interests);
+
+          console.log(
+            '관심 분야 조회 성공:',
+            result.data.interests
+          );
+        } else {
+          setInterestError(
+            '관심 분야를 불러오지 못했어요.'
+          );
+        }
+      } catch (error) {
+        if (!active) return;
+
+        console.error('관심 분야 조회 실패:', error);
+
+        setInterestError(
+          '관심 분야를 불러오지 못했어요.'
+        );
+      } finally {
+        if (active) {
+          setInterestLoading(false);
+        }
+      }
+    }
+
+    void loadInterests();
+
+    return () => {
+      active = false;
+    };
+  }, [page, isLoggedIn]);
+
+  // 관심 분야 저장
+  async function saveInterests(
+    selectedInterests: string[]
+  ) {
+    if (interestLoading || interestSaving) return;
+
+    setInterestSaving(true);
+    setInterestError('');
+
+    try {
+      const result = await updateInterests(
+        selectedInterests
+      );
+
+      if (result.success) {
+        setInterests(selectedInterests);
+
+        console.log(
+          '관심 분야 저장 성공:',
+          result.data
+        );
+
+        go('survey');
+      } else {
+        setInterestError(
+          '관심 분야 저장에 실패했어요.'
+        );
+      }
+    } catch (error) {
+      console.error('관심 분야 저장 실패:', error);
+
+      setInterestError(
+        '관심 분야 저장에 실패했어요. 다시 시도해주세요.'
+      );
+    } finally {
+      setInterestSaving(false);
+    }
   }
 
   useEffect(() => {
@@ -124,6 +347,8 @@ function App() {
   }, [progress, page]);
 
   function toggleInterest(field: string) {
+    if (interestLoading || interestSaving) return;
+
     if (interests.includes(field)) {
       setInterests(interests.filter(v => v !== field));
     } else if (interests.length < 5) {
@@ -131,83 +356,336 @@ function App() {
     }
   }
 
-  function answer(value: number) {
-    const updated = [...answers];
-    updated[question] = value;
-    setAnswers(updated);
+
+
+ async function handleSurveyComplete(data: {
+  preferences: Record<string, number>;
+  weights: Record<string, number>;
+  avoidances: string[];
+}) {
+  const answerResult = await saveSurveyAnswers(data);
+
+  if (!answerResult.success || !answerResult.data?.answerId) {
+    throw new Error('성향 테스트 저장 실패');
   }
 
-  function nextQuestion() {
-    if (question === 19) {
-      go('loading');
-    } else {
-      setQuestion(question + 1);
+  const answerId = answerResult.data.answerId;
+
+  console.log('성향 테스트 저장 성공');
+
+  const profileResult = await analyzeProfile(answerId);
+
+  if (!profileResult.success || !profileResult.data) {
+    throw new Error('성향 분석 실패');
+  }
+
+  setProfile(profileResult.data);
+
+console.log('성향 분석 성공:', profileResult.data);
+
+  go('result');
+}
+
+async function handleRecommendation() {
+  if (!profile || recommendationLoading) return;
+
+  setRecommendationLoading(true);
+  setRecommendationError('');
+  setRecommendedCourses([]);
+
+  try {
+    const result = await createRecommendation(profile.profileId);
+
+    if (!result.success || !result.data?.recommendationId) {
+      throw new Error('추천 요청 실패');
     }
-  }
 
-  function previousQuestion() {
-    if (question === 0) {
-      go('interest');
-    } else {
-      setQuestion(question - 1);
+    const recommendationId = result.data.recommendationId;
+
+    for (let i = 0; i < 30; i++) {
+      const detail = await getRecommendation(recommendationId);
+
+      if (!detail.success || !detail.data) {
+        throw new Error('추천 결과 조회 실패');
+      }
+
+      if (detail.data.status === 'COMPLETED') {
+        setRecommendedCourses(detail.data.recommendations ?? []);
+        go('recommendation');
+        return;
+      }
+
+      if (detail.data.status === 'FAILED') {
+        throw new Error('AI 추천 처리 실패');
+      }
+
+      await new Promise(resolve => setTimeout(resolve, 2000));
     }
-  }
 
-  function toggleSave() {
-    setSaved(old =>
-      old.includes(courseIndex)
-        ? old.filter(i => i !== courseIndex)
-        : [...old, courseIndex]
+    throw new Error('추천 처리 시간 초과');
+
+  } catch (error) {
+    console.error('AI 추천 실패:', error);
+    if (
+  typeof error === 'object' &&
+  error !== null &&
+  'response' in error &&
+  (error.response as { status?: number })?.status === 401
+) {
+  setRecommendationError(
+    '인증에 실패했어요. 다시 로그인해주세요.'
+  );
+} else {
+  setRecommendationError(
+    '추천 과목을 불러오지 못했어요. 다시 시도해주세요.'
+  );
+}
+  } finally {
+    setRecommendationLoading(false);
+  }
+}
+
+async function handleCourseClick(
+  item: (typeof recommendedCourses)[number]
+) {
+  setSelectedCourse(item);
+  setCourseDetail(null);
+  setSections([]);
+  setReviews([]);
+  setCourseAnalysis(null);
+  setDetailLoading(true);
+  setDetailError('');
+
+  go('detail');
+
+  try {
+    const result = await getCourseDetail(item.courseId);
+
+    if (!result.success || !result.data) {
+      throw new Error('과목 상세 조회 실패');
+    }
+
+    
+   setCourseDetail(result.data);
+
+console.log('과목 상세 조회 성공:', result.data);
+
+const sectionsResult = await getCourseSections(item.courseId);
+
+if (
+  sectionsResult.success &&
+  Array.isArray(sectionsResult.data)
+) {
+  setSections(sectionsResult.data);
+
+  console.log(
+    '분반 목록 조회 성공:',
+    sectionsResult.data
+  );
+} else {
+  console.warn('분반 목록 조회 실패');
+}
+
+const reviewsResult = await getCourseReviews(item.courseId);
+
+if (
+  reviewsResult.success &&
+  Array.isArray(reviewsResult.data?.reviews)
+) {
+  setReviews(
+  reviewsResult.data.reviews.filter(
+    (review: { professorId: number }) =>
+      review.professorId === item.professorId
+  )
+);
+
+  console.log(
+    '강의평 조회 성공:',
+    reviewsResult.data.reviews
+  );
+} else {
+  console.warn('강의평 조회 실패');
+}
+
+const matchedSection = Array.isArray(sectionsResult.data)
+  ? sectionsResult.data.find(
+      (section: { professorId: number }) =>
+        section.professorId === item.professorId
+    )
+  : undefined;
+
+const targetSectionId =
+  item.sectionId ?? matchedSection?.sectionId;
+
+if (targetSectionId != null) {
+  const sectionResult = await getSectionDetail(
+    item.courseId,
+    targetSectionId
+  );
+
+  if (sectionResult.success && sectionResult.data) {
+    setCourseAnalysis(
+      sectionResult.data.analysis ?? null
     );
-  }
 
-  const categories = [
-    '발표·토론', '팀플', '평가', '학습 방식'
-  ];
+    console.log(
+      '강의평 AI 분석 조회 성공:',
+      sectionResult.data.analysis
+    );
+  } else {
+    console.warn('분반 상세 조회 실패');
+  }
+}
+
+  } catch (error) {
+    console.error('과목 상세 조회 실패:', error);
+
+    if (
+  typeof error === 'object' &&
+  error !== null &&
+  'response' in error &&
+  (error.response as { status?: number })?.status === 401
+) {
+  setDetailError(
+    '인증에 실패했어요. 다시 로그인해주세요.'
+  );
+} else {
+  setDetailError(
+    '과목 정보를 불러오지 못했어요. 다시 시도해주세요.'
+  );
+}
+  } finally {
+    setDetailLoading(false);
+  }
+}
+
+function toggleSave() {
+  if (!selectedCourse) return;
+
+  const itemId = selectedCourse.recommendationItemId;
+
+  setSaved(old =>
+    old.includes(itemId)
+      ? old.filter(i => i !== itemId)
+      : [...old, itemId]
+  );
+}
+
+ 
 
   const styles = [
-    {
-      title: '발표',
-      value: 68,
-      label: '부담돼요',
-      left: '부담돼요',
-      right: '즐거워요',
-      desc: '발표는 짧게 한두 번이면 괜찮아요'
-    },
-    {
-      title: '팀플',
-      value: 76,
-      label: '혼자가 편해요',
-      left: '혼자가 편해요',
-      right: '함께가 좋아요',
-      desc: '역할이 나뉜 팀 과제보다 개인 과제가 편해요'
-    },
-    {
-      title: '평가',
-      value: 76,
-      label: '과제형',
-      left: '시험형',
-      right: '과제형',
-      desc: '보고서·과제로 평가받을 때 실력이 잘 나와요'
-    },
-    {
-      title: '학습 방식',
-      value: 62,
-      label: '이론 탐구',
-      left: '이론 탐구',
-      right: '실습·체험',
-      desc: '개념을 먼저 이해하고 넘어가는 걸 좋아해요'
-    }
-  ];
+  {
+    id: 'A',
+    title: '발표·토론',
+    left: '조용히 듣기',
+    right: '발표·토론 선호'
+  },
+  {
+    id: 'B',
+    title: '협업 방식',
+    left: '개인 과제',
+    right: '팀플 선호'
+  },
+  {
+    id: 'C',
+    title: '평가 방식',
+    left: '시험형',
+    right: '과제형'
+  },
+  {
+    id: 'D',
+    title: '학습 스타일',
+    left: '이론 중심',
+    right: '실습 중심'
+  },
+  {
+    id: 'E',
+    title: '교수님 소통',
+    left: '조용히 듣기',
+    right: '적극적인 소통'
+  },
+  {
+    id: 'F',
+    title: '학습 부담',
+    left: '가벼운 수업',
+    right: '도전적인 수업'
+  },
+  {
+    id: 'G',
+    title: '수업 구조',
+    left: '자유로운 탐구',
+    right: '명확한 기준'
+  }
+].map(item => {
+  const score = profile?.profileData.scores[item.id];
+  const level = profile?.profileData.levels[item.id];
+
+  return {
+    ...item,
+    value: typeof score === 'number'
+      ? Math.round((score - 1) * 25)
+      : 0,
+    label: level === 'HIGH'
+      ? item.right
+      : level === 'LOW'
+        ? item.left
+        : level
+          ? '보통'
+          : '분석 결과 없음',
+    desc: ''
+  };
+});
 
   return (
     <div className={`phone ${page}`}>
+
+      {/* 로그인 화면 */}
+      {page === 'login' && (
+        <Login
+          onSuccess={handleLoginSuccess}
+          onSignup={() => go('signup')}
+          onBack={() => go('home')}
+        />
+      )}
+
+      {/* 회원가입 화면 */}
+      {page === 'signup' && (
+        <Signup
+          onSuccess={() => go('login')}
+          onBack={() => go('login')}
+        />
+      )}
 
       {/* 01 메인 화면 */}
       {page === 'home' && (
         <>
           <section className="hero">
-            <span className="pill">약 5분 · 20개 질문</span>
+
+            <div className="between">
+              <span className="pill">
+                약 5분 · 35개 질문
+              </span>
+
+              {isLoggedIn ? (
+  <button
+    className="outline"
+    onClick={handleLogout}
+  >
+    로그아웃
+  </button>
+) : (
+  <button
+    className="outline"
+    onClick={() => go('login')}
+  >
+    로그인
+  </button>
+)}
+</div>
+
+            {isLoggedIn && (
+              <p>{nickname || '사용자'}님, 환영합니다!</p>
+            )}
 
             <h1>
               나의 학습 성향
@@ -237,7 +715,7 @@ function App() {
 
             <div className="steps">
               {[
-                ['성향 테스트', '20문항'],
+                ['성향 테스트', '35문항'],
                 ['학습 성향 프로필', '나만의 결과'],
                 ['교양 과목 추천', '프로필 기반'],
                 ['진로 활동 추천', '스펙 쌓기']
@@ -257,7 +735,7 @@ function App() {
 
               <button
                 className="primary"
-                onClick={() => go('interest')}
+                onClick={startProfile}
               >
                 프로필 만들기
               </button>
@@ -270,14 +748,17 @@ function App() {
       {page === 'interest' && (
         <main className="screen">
           <header className="nav">
-            <button onClick={() => go('home')}>‹</button>
+            <button
+              disabled={interestSaving}
+              onClick={() => go('home')}
+            >
+              ‹
+            </button>
 
             <button
               className="skip"
-              onClick={() => {
-                setInterests([]);
-                go('survey');
-              }}
+              disabled={interestLoading || interestSaving}
+              onClick={() => void saveInterests([])}
             >
               건너뛰기
             </button>
@@ -301,6 +782,12 @@ function App() {
             최대 5개까지 고를 수 있어요.
           </p>
 
+          {interestLoading && (
+            <p className="muted center">
+              관심 분야를 불러오는 중이에요...
+            </p>
+          )}
+
           <div className="chips">
             {fields.map(field => (
               <button
@@ -308,6 +795,7 @@ function App() {
                 className={`chip ${
                   interests.includes(field) ? 'selected' : ''
                 }`}
+                disabled={interestLoading || interestSaving}
                 onClick={() => toggleInterest(field)}
               >
                 {interests.includes(field) && '✓ '}
@@ -315,6 +803,12 @@ function App() {
               </button>
             ))}
           </div>
+
+          {interestError && (
+            <p style={{ color: 'red' }}>
+              {interestError}
+            </p>
+          )}
 
           <div className="bottom">
             <p className="center muted">
@@ -324,92 +818,21 @@ function App() {
 
             <button
               className="primary"
-              onClick={() => go('survey')}
+              disabled={interestLoading || interestSaving}
+              onClick={() => void saveInterests(interests)}
             >
-              다음
+              {interestSaving ? '저장 중...' : '다음'}
             </button>
           </div>
         </main>
       )}
 
-      {/* 03 성향 테스트 */}
+          {/* 03 성향 테스트 */}
       {page === 'survey' && (
-        <main className="screen">
-          <header className="nav">
-            <button onClick={previousQuestion}>‹</button>
-
-            <b>성향 테스트</b>
-
-            <span className="muted">
-              {question + 1} / 20
-            </span>
-          </header>
-
-          <div className="progress">
-            <i
-              style={{
-                width: `${(question + 1) * 5}%`
-              }}
-            />
-          </div>
-
-          <div className="question-label">
-            <span className="tag">
-              {categories[Math.floor(question / 5)]}
-            </span>
-
-            <span className="step-label">
-              Q{question + 1}
-            </span>
-          </div>
-
-          <h2 className="question-title">
-            {questions[question]}
-          </h2>
-
-          <p className="muted">
-            지금 나와 가장 가까운 답을 골라주세요
-          </p>
-
-          <div className="options">
-            {options.map((option, i) => (
-              <button
-                key={option}
-                className={`option ${
-                  answers[question] === i + 1
-                    ? 'selected'
-                    : ''
-                }`}
-                onClick={() => answer(i + 1)}
-              >
-                <span className="radio" />
-                {option}
-              </button>
-            ))}
-          </div>
-
-          <div className="note">
-            발표 → 팀플 → 평가 → 학습 방식 순서로 물어봐요.
-            답은 언제든 고칠 수 있어요.
-          </div>
-
-          <div className="bottom button-row">
-            <button
-              className="outline"
-              onClick={previousQuestion}
-            >
-              이전
-            </button>
-
-            <button
-              className="primary"
-              disabled={!answers[question]}
-              onClick={nextQuestion}
-            >
-              다음
-            </button>
-          </div>
-        </main>
+        <Survey
+          onBack={() => go('interest')}
+          onComplete={handleSurveyComplete}
+        />
       )}
 
       {/* 04 성향 분석 로딩 */}
@@ -449,7 +872,7 @@ function App() {
           </div>
 
           <h2 className="center">
-            OO님의 학습 성향을
+            {nickname || '사용자'}님의 학습 성향을
             <br />
             분석하고 있어요
           </h2>
@@ -512,41 +935,39 @@ function App() {
                 <Animal name="owl" />
 
                 <div>
-                  <small className="muted">OO님은</small>
-                  <h2>차근차근 혼자 탐구형</h2>
+                  <small className="muted">
+                    {nickname || '사용자'}님은
+                  </small>
+                 <h2>나의 학습 성향 분석 결과</h2>
                 </div>
               </div>
 
               <p className="muted">
-                혼자 깊이 파고드는 공부를 좋아하고,
-                시험보다 과제로 실력을 보여줄 때
-                힘이 나는 타입이에요.
-              </p>
+  {profile?.summary ||
+    '나의 설문 응답을 바탕으로 분석한 학습 성향이에요.'}
+</p>
 
-              <div className="tags">
-                {[
-                  '혼자 공부',
-                  '과제형 평가',
-                  '이론 탐구',
-                  '발표 짧게'
-                ].map(tag => (
-                  <span className="tag" key={tag}>
-                    #{tag}
-                  </span>
-                ))}
-              </div>
+             <div className="tags">
+  {profile && styles
+    .filter(item => item.label !== '분석 결과 없음')
+    .map(item => (
+      <span className="tag" key={item.id}>
+        #{item.label}
+      </span>
+    ))}
+</div>
             </section>
 
             <section className="card">
               <div className="between">
-                <h3>4가지 학습 스타일</h3>
+                <h3>7가지 학습 스타일</h3>
 
                 <small className="muted">
-                  20문항 기준
+                  28문항 기준
                 </small>
               </div>
 
-              {styles.map((item, i) => (
+             {styles.map(item => (
                 <div
                   className="style-item"
                   key={item.title}
@@ -560,16 +981,12 @@ function App() {
                   </div>
 
                   <div className="style-bar">
-                    <i
-                      style={{
-                        left: `${
-                          i === 2
-                            ? item.value
-                            : 100 - item.value
-                        }%`
-                      }}
-                    />
-                  </div>
+  <i
+    style={{
+      left: `${item.value}%`
+    }}
+  />
+</div>
 
                   <div className="between muted small">
                     <span>{item.left}</span>
@@ -583,39 +1000,48 @@ function App() {
               ))}
             </section>
 
-            <section className="card">
-              <h3>나에게 맞는 수업 vs 주의할 수업</h3>
+           <section className="card">
+  <h3>나에게 맞는 수업 특징</h3>
 
-              <b className="purple">✓ 잘 맞아요</b>
+  {styles.map(item => (
+    <p key={item.id}>
+      <b className="purple">{item.title}</b>
+      {' : '}
+      {item.label}
+    </p>
+  ))}
 
-              <p>
-                개인 보고서·과제 중심 수업,
-                이론을 차근차근 설명하는 강의
-              </p>
+  <div className="note">
+    과목별 추천 이유와 주의 사항은
+    교양 추천 화면에서 확인할 수 있어요.
+  </div>
+</section>
 
-              <b className="orange">● 주의해요</b>
+           <div className="bottom button-row">
+  <button
+    className="outline"
+    disabled={recommendationLoading}
+    onClick={() => go('interest')}
+  >
+    프로필 수정
+  </button>
 
-              <p>
-                조별 발표가 많은 수업,
-                매주 토론으로 평가하는 수업
-              </p>
-            </section>
+  <button
+    className="primary"
+    disabled={recommendationLoading || !profile}
+    onClick={() => void handleRecommendation()}
+  >
+    {recommendationLoading
+      ? 'AI 추천 분석 중...'
+      : '추천 과목 보기'}
+  </button>
+</div>
 
-            <div className="bottom button-row">
-              <button
-                className="outline"
-                onClick={() => go('interest')}
-              >
-                프로필 수정
-              </button>
-
-              <button
-                className="primary"
-                onClick={() => go('recommendation')}
-              >
-                추천 과목 보기
-              </button>
-            </div>
+{recommendationError && (
+  <p style={{ color: 'red' }}>
+    {recommendationError}
+  </p>
+)}
           </main>
         </>
       )}
@@ -638,89 +1064,83 @@ function App() {
               </button>
             </div>
 
-            <h2>차근차근 혼자 탐구형</h2>
+            <h2>나의 학습 성향 프로필</h2>
 
-            <div className="tags">
-              {[
-                '과제형 평가',
-                '개인 학습',
-                '발표 짧게'
-              ].map(tag => (
-                <span className="tag" key={tag}>
-                  {tag}
-                </span>
-              ))}
-            </div>
+<div className="tags">
+  {profile && styles
+    .filter(item => item.label !== '분석 결과 없음')
+    .map(item => (
+      <span className="tag" key={item.id}>
+        {item.label}
+      </span>
+    ))}
+</div>
           </section>
 
           <h3>
-            프로필에 맞는 과목
-            {' '}
-            <span className="purple">3</span>
-          </h3>
+  프로필에 맞는 과목
+  {' '}
+  <span className="purple">
+    {recommendedCourses.length}
+  </span>
+</h3>
 
           <div className="tags">
-            {[
-              '적합도순',
-              '후기 많은순',
-              '과제 적은순'
-            ].map((label, i) => (
-              <button
-                key={label}
-                className={`sort ${
-                  sort === i ? 'active' : ''
-                }`}
-                onClick={() => setSort(i)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+  <span className="sort active">
+    적합도순
+  </span>
+</div>
 
-          {(
-            sort === 1
-              ? [1, 0, 2]
-              : sort === 2
-                ? [2, 1, 0]
-                : [0, 1, 2]
-          ).map(i => (
-            <section
-              className="card course-card"
-              key={i}
-              onClick={() => {
-                setCourseIndex(i);
-                go('detail');
-              }}
-            >
-              <div className="between">
-                <div>
-                  <h3>{courses[i].name}</h3>
+         {recommendedCourses.length === 0 && (
+  <p className="muted center">
+    추천된 과목이 없어요.
+  </p>
+)}
 
-                  <p className="muted small">
-                    {courses[i].professor} 교수 ·{' '}
-                    {courses[i].info}
-                  </p>
-                </div>
+{[...recommendedCourses]
+  .sort((a, b) => a.rankOrder - b.rankOrder)
+  .map(item => (
+    <section
+  className="card course-card"
+  key={item.recommendationItemId}
+  onClick={() => void handleCourseClick(item)}
+  style={{ cursor: 'pointer' }}
+>
+      <div className="between">
+        <div>
+          <h3>{item.courseName}</h3>
 
-                <div className="score">
-                  <small>적합도</small>
-                  <b>{courses[i].score}%</b>
-                </div>
-              </div>
+          <p className="muted small">
+            {item.professorName || '교수 정보 없음'}
+            {item.sectionNumber != null
+              ? ` · ${item.sectionNumber}분반`
+              : ''}
+          </p>
+        </div>
 
-              <div className="note">
-                <small className="step-label">
-                  추천 이유
-                </small>
+        <div className="score">
+          <small>적합도</small>
+          <b>{item.matchScore}%</b>
+        </div>
+      </div>
 
-                <p>{courses[i].reason}</p>
-              </div>
+      <div className="note">
+        <small className="step-label">
+          추천 이유
+        </small>
 
-              <small className="orange">
-                ● 주의 · {courses[i].warning}
-              </small>
-            </section>
-          ))}
+        <p>
+          {item.reason || '추천 이유 정보가 없어요.'}
+        </p>
+      </div>
+
+      <small className="orange">
+        ● 주의 · {item.cautions?.length
+          ? item.cautions.join(' / ')
+          : '주의사항 없음'}
+      </small>
+    </section>
+  ))}
         </main>
       )}
 
@@ -738,97 +1158,227 @@ function App() {
               className="purple"
               onClick={toggleSave}
             >
-              {saved.includes(courseIndex) ? '♥' : '♡'}
+              {saved.includes(selectedCourse?.recommendationItemId ?? -1) ? '♥' : '♡'}
             </button>
           </header>
 
-          <div className="tags">
-            <span className="tag">교양선택</span>
-            <span className="sort">사회과학</span>
-          </div>
+          {detailLoading && (
+  <p className="muted center">
+    과목 정보를 불러오는 중이에요...
+  </p>
+)}
 
-          <h1>{course.name}</h1>
+{detailError && (
+  <p style={{ color: 'red' }}>
+    {detailError}
+  </p>
+)}
 
-          <p>
-            {course.professor} 교수 · {course.info}
-          </p>
+<div className="tags">
+  <span className="tag">
+    {courseDetail?.category || '교양'}
+  </span>
 
-          <p className="muted small">
-            화 3·4교시 · 수정관 301호
-          </p>
+  {courseDetail && (
+    <span className="sort">
+      {courseDetail.credits}학점
+    </span>
+  )}
+</div>
 
+<h1>
+  {courseDetail?.courseName ||
+    selectedCourse?.courseName}
+</h1>
+
+<p>
+  {selectedCourse?.professorName || '교수 정보 없음'}
+
+  {selectedCourse?.sectionNumber != null
+    ? ` · ${selectedCourse.sectionNumber}분반`
+    : ''}
+</p>
+
+<p className="muted small">
+  {courseDetail?.description || '과목 소개 정보 없음'}
+</p>
+         <section className="card">
+  <h3>교수자 및 분반 정보</h3>
+
+  {detailLoading ? (
+    <p className="muted">
+      분반 정보를 불러오는 중이에요...
+    </p>
+  ) : sections.length > 0 ? (
+    sections.map(section => (
+      <div className="note" key={section.sectionId}>
+        <b>{section.professorName}</b>
+
+        <p className="muted small">
+          {section.sectionNumber}분반 ·
+          {' '}{section.year}년
+          {' '}{section.semester}
+        </p>
+      </div>
+    ))
+  ) : (
+    <p className="muted">
+      표시할 분반 정보가 없어요.
+    </p>
+  )}
+</section> 
           <section className="card match">
-            <div className="match-ring">
-              {course.score}%
-            </div>
+ <div className="match-ring">
+  <span style={{ fontSize: '22px', whiteSpace: 'nowrap' }}>
+    {Number((selectedCourse?.matchScore ?? 0).toFixed(1))}
+    <span style={{ fontSize: '14px' }}>%</span>
+  </span>
+</div>
 
-            <div>
-              <small className="muted">적합도</small>
+  <div>
+    <small className="muted">적합도</small>
 
-              <h3>
-                내 학습 성향 프로필과
-                <br />
-                잘 맞는 과목이에요
-              </h3>
-            </div>
-          </section>
+    <h3>
+      내 학습 성향 프로필과의
+      <br />
+      AI 분석 적합도예요
+    </h3>
+  </div>
+</section>
 
-          <section className="card">
-            <h3>이 과목이 맞는 이유</h3>
+         <section className="card">
+  <h3>이 과목이 맞는 이유</h3>
 
-            <p>✓ 평가가 개인 보고서 60%예요</p>
-            <p>✓ 팀 과제가 없어요</p>
-            <p>✓ 관심 분야와 관련된 과목이에요</p>
-          </section>
+  <p>
+    {selectedCourse?.reason ||
+      '추천 이유 정보가 없어요.'}
+  </p>
+</section>
 
-          <section className="card warning">
-            <h3 className="orange">
-              ● 미리 알아두세요
-            </h3>
+<section className="card warning">
+  <h3 className="orange">
+    ● 미리 알아두세요
+  </h3>
 
-            <p>· {course.warning}</p>
-            <p>· 출석을 꼼꼼히 확인하는 수업이에요</p>
-          </section>
+  {selectedCourse?.cautions?.length ? (
+    selectedCourse.cautions.map((caution, index) => (
+      <p key={index}>· {caution}</p>
+    ))
+  ) : (
+    <p>주의사항 없음</p>
+  )}
+</section>
 
-          <section className="card">
+<section className="card">
+  <div className="between">
+    <h3>실제 강의평</h3>
+
+    <small className="muted">
+      {reviews.length}개
+    </small>
+  </div>
+
+  {detailLoading ? (
+    <p className="muted">
+      강의평을 불러오는 중이에요...
+    </p>
+  ) : reviews.length > 0 ? (
+    reviews.map(review => (
+      <div className="note" key={review.reviewId}>
+        <b>{review.professorName}</b>
+
+        {review.rating != null && (
+          <p className="purple">
+            ★ {review.rating}
+          </p>
+        )}
+
+        <p>{review.content}</p>
+
+        <small className="muted">
+          {review.createdAt.slice(0, 10)}
+        </small>
+      </div>
+    ))
+  ) : (
+    <p className="muted">
+      등록된 강의평이 없어요.
+    </p>
+  )}
+</section>
+         <section className="card">
+  <div className="between">
+    <h3>강의평 AI 분석</h3>
+
+    {courseAnalysis && (
+      <small className="muted">
+        후기 {courseAnalysis.analyzedReviewCount}개 분석
+      </small>
+    )}
+  </div>
+
+  {detailLoading ? (
+    <p className="muted">
+      AI 분석 결과를 불러오는 중이에요...
+    </p>
+  ) : courseAnalysis ? (
+    <>
+      {courseAnalysis.insufficientData && (
+        <p className="orange">
+          분석에 필요한 강의평이 부족해요.
+        </p>
+      )}
+
+      {[
+        ['assignment_regular', '정기 과제'],
+        ['exam', '시험'],
+        ['exam_difficulty', '시험 난이도'],
+        ['presentation', '발표'],
+        ['team_project', '팀플'],
+        ['group_activity', '그룹 활동'],
+        ['group_assignment', '그룹 과제'],
+        ['workload', '학습 부담'],
+        ['feedback', '교수님 피드백'],
+        ['professor_kindness', '교수님 친절도'],
+        ['question_response', '질문 응답'],
+        ['student_care', '학생 관리']
+      ].map(([key, label]) => {
+        const feature =
+          courseAnalysis.featureStatics?.[key];
+
+        return (
+          <div className="review" key={key}>
             <div className="between">
-              <h3>후기 근거</h3>
+              <p>{label}</p>
 
-              <small className="muted">
-                예시 후기 데이터
-              </small>
+              <b className="purple">
+                {feature
+                  ? `${feature.mention_count}회 언급`
+                  : '정보 없음'}
+              </b>
             </div>
+          </div>
+        );
+      })}
 
-            {[
-              ['과제 양 적당해요', 72],
-              ['시험 난이도 보통이에요', 58],
-              ['발표 없어요', 90],
-              ['팀플 없어요', 95]
-            ].map(([label, value]) => (
-              <div className="review" key={label}>
-                <div className="between">
-                  <p>{label}</p>
-
-                  <b className="purple">{value}%</b>
-                </div>
-
-                <div className="progress">
-                  <i style={{ width: `${value}%` }} />
-                </div>
-              </div>
-            ))}
-
-            <div className="note">
-              ⓘ 실제 강의 운영 방식과 다를 수 있어요.
-            </div>
-          </section>
+      <div className="note">
+        ⓘ 강의평을 바탕으로 AI가 분석한 결과이며,
+        실제 강의 운영 방식과 다를 수 있어요.
+      </div>
+    </>
+  ) : (
+    <p className="muted">
+      등록된 AI 분석 결과가 없어요.
+    </p>
+  )}
+</section>
 
           <div className="bottom">
             <button
               className="primary"
               onClick={toggleSave}
             >
-              {saved.includes(courseIndex)
+              {saved.includes(selectedCourse?.recommendationItemId ?? -1)
                 ? '✓ 관심 과목에 담았어요'
                 : '관심 과목에 담기'}
             </button>
