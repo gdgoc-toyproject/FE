@@ -16,7 +16,8 @@ api.interceptors.request.use((config) => {
   if (
     accessToken &&
     config.url !== "/api/v1/auth/login" &&
-    config.url !== "/api/v1/auth/signup"
+    config.url !== "/api/v1/auth/signup" &&
+config.url !== "/api/v1/auth/social/exchange"
   ) {
     config.headers.Authorization = `Bearer ${accessToken}`;
   }
@@ -29,7 +30,8 @@ api.interceptors.response.use(
     if (
       error.response?.status === 401 &&
       error.config?.url !== "/api/v1/auth/login" &&
-      error.config?.url !== "/api/v1/auth/signup"
+     error.config?.url !== "/api/v1/auth/signup" &&
+error.config?.url !== "/api/v1/auth/social/exchange"
     ) {
       console.warn("인증에 실패했습니다.");
       sessionStorage.removeItem("accessToken");

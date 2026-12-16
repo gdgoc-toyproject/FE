@@ -7,6 +7,11 @@ import Login from './pages/Login';
 import Survey from './pages/Survey';
 import MyPage from './pages/MyPage';
 import Favorites from './pages/Favorites';
+import owlImage from './assets/owl.png';
+import beeImage from './assets/bee.png';
+import parrotImage from './assets/parrot.png';
+import beaverImage from './assets/beaver.png';
+import cheetahImage from './assets/cheetah.png';
 import {
   getInterests,
   updateInterests
@@ -208,6 +213,7 @@ const [sections, setSections] = useState<{
    async function loadLatestProfile() {
   try {
     const result = await getLatestProfile();
+    console.log("성향 프로필 데이터:", result.data);
 
     if (result.success && result.data?.profileData) {
       setProfile(result.data);
@@ -291,6 +297,58 @@ useEffect(() => {
     );
   };
 }, []);
+
+// 마이페이지 진입 시 기존 성향 프로필 조회
+useEffect(() => {
+  if (!isLoggedIn || page !== 'mypage') return;
+
+  let active = true;
+
+  async function loadMyPageProfile() {
+    try {
+      const result = await getLatestProfile();
+
+      if (active && result.success) {
+        setProfile(
+          result.data?.profileData ? result.data : null
+        );
+      }
+    } catch (error) {
+      console.error('마이페이지 성향 조회 실패:', error);
+    }
+  }
+
+  void loadMyPageProfile();
+
+  return () => {
+    active = false;
+  };
+}, [page, isLoggedIn]);
+
+// 마이페이지 성향 프로필 자동 조회
+useEffect(() => {
+  if (!isLoggedIn || page !== 'mypage') return;
+
+  let active = true;
+
+  async function loadMyPageProfile() {
+    try {
+      const result = await getLatestProfile();
+
+      if (active && result.success && result.data?.profileData) {
+        setProfile(result.data);
+      }
+    } catch (error) {
+      console.error('성향 프로필 조회 실패:', error);
+    }
+  }
+
+  void loadMyPageProfile();
+
+  return () => {
+    active = false;
+  };
+}, [page, isLoggedIn]);
 // 기존 추천 결과 조회
 useEffect(() => {
   if (!isLoggedIn) return;
@@ -765,7 +823,59 @@ async function toggleSave() {
 }
 
  
+const learningTypes = {
+  owl: {
+    name: '차근차근 혼자 탐구형',
+    image: owlImage,
+    description: '혼자 깊이 파고드는 공부를 좋아하고, 과제로 실력을 보여줄 때 힘이 나는 타입이에요.'
+  },
+  bee: {
+    name: '으쌰으쌰 함께 협업형',
+    image: beeImage,
+    description: '팀플에서 힘이 나고, 함께 의견을 나누며 역할을 분담하는 활동을 좋아해요.'
+  },
+  parrot: {
+    name: '자신만만 무대 발표형',
+    image: parrotImage,
+    description: '발표와 토론을 즐기고, 자신의 생각을 말로 정리하며 배우는 타입이에요.'
+  },
+  beaver: {
+    name: '손으로 익히는 실습형',
+    image: beaverImage,
+    description: '직접 만들고 체험하면서 배우는 것이 편하고, 실습 중심 수업이 잘 맞아요.'
+  },
+  cheetah: {
+    name: '한 번에 몰입하는 집중형',
+    image: cheetahImage,
+    description: '짧고 굵게 집중하는 공부와 시험 중심의 평가 방식을 선호하는 타입이에요.'
+  }
+};
+ const scores = profile?.profileData.scores;
 
+const selectedType = scores
+  ? [
+      {
+        type: learningTypes.owl,
+        score: ((6 - scores.B) + scores.C + (6 - scores.D)) / 3
+      },
+      {
+        type: learningTypes.bee,
+        score: scores.B
+      },
+      {
+        type: learningTypes.parrot,
+        score: scores.A
+      },
+      {
+        type: learningTypes.beaver,
+        score: scores.D
+      },
+      {
+        type: learningTypes.cheetah,
+        score: 6 - scores.C
+      }
+    ].sort((a, b) => b.score - a.score)[0].type
+  : null;
   const styles = [
   {
     id: 'A',
@@ -849,79 +959,82 @@ async function toggleSave() {
         />
       )}
 
-      {/* 01 메인 화면 */}
-      {page === 'home' && (
-        <>
-          <section className="hero">
+     {/* 01 메인 화면 */}
+{page === 'home' && (
+  <>
+    <section className="hero">
 
-            <div className="between">
-              <span className="pill">
-                약 5분 · 35개 질문
-              </span>
+      <div className="between">
+        <span className="pill">
+          약 5분 · 35개 질문
+        </span>
+      </div>
 
-             
-</div>
-
-            {isLoggedIn && (
-              <p>{nickname || '사용자'}님, 환영합니다!</p>
-            )}
-
-            <h1>
-              나의 학습 성향
-              <br />
-              프로필 만들기
-            </h1>
-
-            <p>
-              간단한 테스트로 나의 학습 성향을 알아보고,
-              <br />
-              그 프로필로 꼭 맞는 교양 과목을 추천받아요.
-            </p>
-
-            <div className="hero-art">
-              <span className="bubble first">발표?</span>
-
-              <div className="hero-animal">
-                <Animal name="owl" />
-              </div>
-
-              <span className="bubble second">팀플!</span>
-            </div>
-          </section>
-
-          <section className="home-content">
-            <h3>이렇게 진행돼요</h3>
-
-            <div className="steps">
-              {[
-                ['성향 테스트', '35문항'],
-                ['학습 성향 프로필', '나만의 결과'],
-                ['교양 과목 추천', '프로필 기반'],
-                ['진로 활동 추천', '스펙 쌓기']
-              ].map((item, i) => (
-                <div className="step-card" key={i}>
-                  <span>{i + 1}</span>
-                  <b>{item[0]}</b>
-                  <small>{item[1]}</small>
-                </div>
-              ))}
-            </div>
-
-            <div className="bottom">
-              <p className="muted center">
-                대학생이라면 바로 시작할 수 있어요
-              </p>
-
-              <button
-                className="primary"
-                onClick={startProfile}
-              >
-                프로필 만들기
-              </button>
-            </div>
-          </section>
-        </>
+      {isLoggedIn && (
+        <p>{nickname || '사용자'}님, 환영합니다!</p>
       )}
+
+      <h1>
+        나의 학습 성향
+        <br />
+        프로필 만들기
+      </h1>
+
+      <p>
+        간단한 테스트로 나의 학습 성향을 알아보고,
+        <br />
+        그 프로필로 꼭 맞는 교양 과목을 추천받아요.
+      </p>
+
+      <div className="hero-art">
+        <span className="bubble first">발표?</span>
+
+        <div className="hero-animal">
+          <img
+            src={selectedType?.image || owlImage}
+            alt={selectedType?.name || '학습 성향 캐릭터'}
+            className="home-character"
+          />
+        </div>
+
+        <span className="bubble second">팀플!</span>
+      </div>
+
+    </section>
+
+    <section className="home-content">
+      <h3>이렇게 진행돼요</h3>
+
+      <div className="steps">
+        {[
+          ['성향 테스트', '35문항'],
+          ['학습 성향 프로필', '나만의 결과'],
+          ['교양 과목 추천', '프로필 기반'],
+          ['진로 활동 추천', '스펙 쌓기']
+        ].map((item, i) => (
+          <div className="step-card" key={i}>
+            <span>{i + 1}</span>
+            <b>{item[0]}</b>
+            <small>{item[1]}</small>
+          </div>
+        ))}
+      </div>
+
+      <div className="bottom">
+        <p className="muted center">
+          대학생이라면 바로 시작할 수 있어요
+        </p>
+
+        <button
+          className="primary"
+          onClick={startProfile}
+        >
+          프로필 만들기
+        </button>
+      </div>
+    </section>
+  </>
+)}
 
       {/* 02 관심 분야 선택 */}
       {page === 'interest' && (
@@ -1096,134 +1209,226 @@ async function toggleSave() {
       )}
 
       {/* 05 학습 성향 프로필 */}
-      {page === 'result' && (
+    {/* 05 학습 성향 프로필 */}
+{page === 'result' && (
+  <div className="learning-result">
+
+    <div className="learning-header">
+      <div className="learning-nav">
+        <button onClick={() => go('home')}>‹</button>
+       <div className="learning-nav">
+  <button onClick={() => go('home')}>‹</button>
+</div>
+      </div>
+
+      <p>테스트 결과</p>
+      <h2>나의 학습 성향 프로필</h2>
+    </div>
+
+    <main className="learning-content">
+
+      {/* 학습 유형 */}
+      <section className="learning-card learning-profile">
+        {profile && selectedType ? (
+          <>
+            <div className="learning-profile-top">
+              <img
+                src={selectedType.image}
+                alt={selectedType.name}
+              />
+
+              <div>
+                <small>{nickname || '사용자'}님은</small>
+                <h2>{selectedType.name}</h2>
+              </div>
+            </div>
+
+            <p className="learning-description">
+              {selectedType.description}
+            </p>
+
+            <div className="learning-tags">
+              {styles
+                .filter(item =>
+                  item.label !== '분석 결과 없음' &&
+                  item.label !== '보통'
+                )
+                .map(item => (
+                  <span key={item.id}>
+                    #{item.label}
+                  </span>
+                ))}
+            </div>
+          </>
+        ) : (
+          <>
+            <p>학습 성향 프로필을 불러와 주세요.</p>
+            <button
+              className="primary"
+              onClick={() => void loadLatestProfile()}
+            >
+              프로필 불러오기
+            </button>
+          </>
+        )}
+      </section>
+
+      {profile && (
         <>
-          <div className="result-header">
-            <header className="nav">
-              <button onClick={() => go('home')}>‹</button>
-              <span>테스트 결과</span>
-            </header>
+          {/* 학습 스타일 */}
+          <section className="learning-card">
+            <div className="learning-between">
+              <h3>7가지 학습 스타일</h3>
+              <small>28문항 기준</small>
+            </div>
 
-            <h2>나의 학습 성향 프로필</h2>
-          </div>
+            {styles.map(item => (
+              <div
+                className="learning-style"
+                key={item.id}
+              >
+                <div className="learning-between">
+                  <b>{item.title}</b>
 
-          <main className="screen gray result-body">
-
-            <section className="card">
-              <div className="profile">
-                <Animal name="owl" />
-
-                <div>
-                  <small className="muted">
-                    {nickname || '사용자'}님은
-                  </small>
-                 <h2>나의 학습 성향 분석 결과</h2>
+                  <span className="learning-score">
+                    {item.label}{' '}
+                    {item.label === '분석 결과 없음'
+                      ? ''
+                      : `${item.value < 50
+                          ? 100 - item.value
+                          : item.value}%`}
+                  </span>
                 </div>
-              </div>
 
-              <p className="muted">
-  {profile?.summary ||
-    '나의 설문 응답을 바탕으로 분석한 학습 성향이에요.'}
-</p>
+                <div className="learning-bar">
+                  <div
+                    className="learning-bar-fill"
+                    style={{
+                      left: `${Math.min(50, item.value)}%`,
+                      width: `${Math.abs(item.value - 50)}%`
+                    }}
+                  />
 
-             <div className="tags">
-  {profile && styles
-    .filter(item => item.label !== '분석 결과 없음')
-    .map(item => (
-      <span className="tag" key={item.id}>
-        #{item.label}
-      </span>
-    ))}
-</div>
-            </section>
+                  <div className="learning-bar-center" />
 
-            <section className="card">
-              <div className="between">
-                <h3>7가지 학습 스타일</h3>
-
-                <small className="muted">
-                  28문항 기준
-                </small>
-              </div>
-
-             {styles.map(item => (
-                <div
-                  className="style-item"
-                  key={item.title}
-                >
-                  <div className="between">
-                    <b>{item.title}</b>
-
-                    <span className="tag">
-                      {item.label} {item.value}%
-                    </span>
-                  </div>
-
-                  <div className="style-bar">
-  <i
-    style={{
-      left: `${item.value}%`
-    }}
-  />
-</div>
-
-                  <div className="between muted small">
-                    <span>{item.left}</span>
-                    <span>{item.right}</span>
-                  </div>
-
-                  <p className="muted small">
-                    {item.desc}
-                  </p>
+                  <div
+                    className="learning-bar-dot"
+                    style={{
+                      left: `${item.value}%`
+                    }}
+                  />
                 </div>
-              ))}
-            </section>
 
-           <section className="card">
-  <h3>나에게 맞는 수업 특징</h3>
+                <div className="learning-axis">
+                  <span
+                    className={
+                      item.value < 50 ? 'selected' : ''
+                    }
+                  >
+                    {item.left}
+                  </span>
 
-  {styles.map(item => (
-    <p key={item.id}>
-      <b className="purple">{item.title}</b>
-      {' : '}
-      {item.label}
-    </p>
-  ))}
+                  <span
+                    className={
+                      item.value > 50 ? 'selected' : ''
+                    }
+                  >
+                    {item.right}
+                  </span>
+                </div>
 
-  <div className="note">
-    과목별 추천 이유와 주의 사항은
-    교양 추천 화면에서 확인할 수 있어요.
-  </div>
-</section>
+                <p className="learning-style-desc">
+                  {item.desc ||
+                    (item.label === '보통'
+                      ? '상황에 따라 괜찮아요.'
+                      : `${item.label} 방식의 수업을 선호해요.`)}
+                </p>
+              </div>
+            ))}
+          </section>
 
-           <div className="bottom button-row">
-  <button
-    className="outline"
-    disabled={recommendationLoading}
-    onClick={() => go('interest')}
-  >
-    프로필 수정
-  </button>
+          {/* 잘 맞는 수업과 주의할 수업 */}
+          <section className="learning-card">
+            <h3>나에게 맞는 수업 vs 주의할 수업</h3>
 
-  <button
-    className="primary"
-    disabled={recommendationLoading || !profile}
-    onClick={() => void handleRecommendation()}
-  >
-    {recommendationLoading
-      ? 'AI 추천 분석 중...'
-      : '추천 과목 보기'}
-  </button>
-</div>
+            <div className="learning-fit">
+              <span className="learning-fit-icon">✓</span>
 
-{recommendationError && (
-  <p style={{ color: 'red' }}>
-    {recommendationError}
-  </p>
-)}
-          </main>
+              <div>
+                <b>잘 맞아요</b>
+                <p>
+                  {styles
+                    .filter(item =>
+                      item.label === item.left ||
+                      item.label === item.right
+                    )
+                    .map(item => item.label)
+                    .join(', ') ||
+                    '다양한 방식의 수업을 경험해 보세요.'}
+                </p>
+              </div>
+            </div>
+
+            <div className="learning-warning">
+              <span className="learning-warning-icon">!</span>
+
+              <div>
+                <b>주의해요</b>
+                <p>
+                  {styles
+                    .filter(item =>
+                      item.label === item.left ||
+                      item.label === item.right
+                    )
+                    .map(item =>
+                      item.label === item.left
+                        ? item.right
+                        : item.left
+                    )
+                    .join(', ') ||
+                    '수업별 평가 방식을 확인해 보세요.'}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <button
+            className="learning-retest"
+            onClick={() => go('interest')}
+          >
+            결과가 나와 다르다면? 테스트 다시 하기
+          </button>
         </>
       )}
+    </main>
+
+    <div className="learning-footer">
+      <button
+        className="learning-edit"
+        disabled={recommendationLoading}
+        onClick={() => go('interest')}
+      >
+        프로필 수정
+      </button>
+
+      <button
+        className="learning-recommend"
+        disabled={recommendationLoading || !profile}
+        onClick={() => void handleRecommendation()}
+      >
+        {recommendationLoading
+          ? 'AI 추천 분석 중...'
+          : '추천 과목 보기'}
+      </button>
+    </div>
+
+    {recommendationError && (
+      <p style={{ color: 'red', padding: '12px' }}>
+        {recommendationError}
+      </p>
+    )}
+  </div>
+)}
 
       {/* 06 추천 교양 과목 */}
       {page === 'recommendation' && (
@@ -1636,9 +1841,10 @@ async function toggleSave() {
      {/* 마이페이지 */}
 {page === 'mypage' && isLoggedIn && (
   <MyPage
-    nickname={nickname}
-    profile={profile}
-    favoriteCount={saved.length}
+  nickname={nickname}
+  profile={profile}
+  selectedType={selectedType}
+  favoriteCount={saved.length}
     recommendationCount={recommendedCourses.length}
     onProfile={() => void loadLatestProfile()}
     onRetakeSurvey={() => go('interest')}

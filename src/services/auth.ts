@@ -27,3 +27,18 @@ export const login = async (data: LoginRequest) => {
   const response = await api.post("/api/v1/auth/login", data);
   return response.data;
 };
+
+// 소셜 로그인 요청 데이터 형식
+interface SocialLoginRequest {
+  code: string;
+  codeVerifier: string;
+}
+
+// 소셜 로그인 인증 코드 교환 API
+export const socialLogin = async (data: SocialLoginRequest) => {
+  const response = await api.post(
+    "/api/v1/auth/social/exchange",
+    data
+  );
+  return response.data;
+};

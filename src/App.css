@@ -1808,3 +1808,939 @@ p {
   line-height: 1.5;
   margin: 0;
 }
+/* 성향 결과 캐릭터 */
+.result-body .profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.result-body .result-character {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.result-body .profile h2 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  margin: 6px 0 0;
+  line-height: 1.4;
+  word-break: keep-all;
+  color: #20212a;
+}
+
+.result-body .profile small {
+  font-size: 13px;
+  color: #92929e;
+}
+/* 마이페이지 학습 성향 프로필 */
+.mypage-screen .mypage-profile-card {
+  background: #f0e3fc;
+  border-radius: 20px;
+  padding: 22px;
+  color: #20212a;
+}
+
+.mypage-profile-card > small {
+  font-size: 13px;
+  font-weight: 600;
+  color: #7045a0;
+}
+
+/* 캐릭터와 유형 이름 */
+.mypage-learning-type {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 12px;
+}
+
+.mypage-character {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.mypage-learning-type > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.mypage-learning-type small {
+  font-size: 12px;
+  color: #85818d;
+}
+
+.mypage-profile-card .mypage-learning-type h2 {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.7px;
+  word-break: keep-all;
+  color: #20212a;
+  margin: 4px 0 0;
+}
+
+/* 유형 설명 */
+.mypage-profile-card .mypage-profile-description {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #77717f;
+  margin: 0 0 18px;
+  word-break: keep-all;
+}
+
+/* 프로필 보기 버튼 */
+.mypage-screen .mypage-profile-card button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px;
+  background: #391578;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* 테스트 다시 하기 버튼 */
+.mypage-screen .mypage-profile-card .mypage-retake-btn {
+  background: #ffffff;
+  color: #391578;
+  border: 1px solid #ddc8f0;
+  margin-top: 8px;
+}
+
+/* ===== 학습 성향 결과 화면 ===== */
+
+.phone.result {
+  background: #f4f5f9;
+}
+
+/* 연보라색 상단 배경 */
+.phone.result .result-header {
+  position: relative;
+  height: 270px;
+  background: #d2a8ed;
+  border-radius: 0 0 28px 28px;
+  padding: 12px 24px 0;
+  box-sizing: border-box;
+  color: #ffffff;
+}
+
+/* 뒤로가기 및 공유 버튼 */
+.result-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+}
+
+.result-nav button {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  padding: 0;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.result-nav .result-share {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+/* 상단 제목 */
+.result-heading {
+  margin-top: 22px;
+}
+
+.result-heading p {
+  color: #ffffff;
+  opacity: 0.8;
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
+.phone.result .result-heading h2 {
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* 결과 화면 본문 */
+.phone.result .result-body {
+  position: relative;
+  margin-top: -128px;
+  padding: 0 24px 24px;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+/* 흰색 프로필 카드 */
+.result-body .result-profile-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 22px;
+  padding: 24px 20px;
+  margin: 0 0 16px;
+  box-shadow: 0 6px 15px rgba(35, 25, 55, 0.05);
+}
+
+/* 캐릭터와 유형 이름 */
+.result-profile-card .profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.result-profile-card .result-character {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.result-profile-card .profile small {
+  font-size: 13px;
+  color: #85858d;
+}
+
+.result-profile-card .profile h2 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.4;
+  color: #20212a;
+  margin: 3px 0 0;
+  word-break: keep-all;
+}
+
+/* 학습 유형 설명 */
+.result-profile-card .result-description {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #85858d;
+  margin: 14px 0 12px;
+  word-break: keep-all;
+}
+
+/* 보라색 해시태그 */
+.result-profile-card .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.result-profile-card .tag {
+  background: #f1e3fb;
+  color: #391578;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 20px;
+}
+
+/* ===== 학습 성향 프로필 전체 화면 ===== */
+
+.learning-result {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #f4f5f9;
+  color: #20212a;
+  box-sizing: border-box;
+}
+
+/* 상단 보라색 배경 */
+.learning-header {
+  height: 260px;
+  padding: 10px 22px 0;
+  background: #d0a7ec;
+  border-radius: 0 0 26px 26px;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.learning-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+}
+
+.learning-nav button {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  padding: 0;
+  font-size: 26px;
+}
+
+.learning-nav button:last-child {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.learning-header > p {
+  font-size: 13px;
+  color: #f3e6fc;
+  margin: 14px 0 6px;
+}
+
+.learning-header > h2 {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* 본문 카드 영역 */
+.learning-content {
+  position: relative;
+  margin-top: -125px;
+  padding: 0 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-sizing: border-box;
+}
+
+.learning-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 21px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.learning-card h3 {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+/* 최상단 유형 카드 */
+.learning-profile {
+  box-shadow: 0 7px 14px rgba(30, 20, 50, 0.05);
+}
+
+.learning-profile-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.learning-profile-top img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.learning-profile-top small {
+  color: #85858d;
+  font-size: 12px;
+}
+
+.learning-profile-top h2 {
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  margin: 3px 0 0;
+  word-break: keep-all;
+}
+
+.learning-description {
+  color: #85858d;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 12px 0;
+  word-break: keep-all;
+}
+
+.learning-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.learning-tags span,
+.learning-score {
+  background: #f0e2fa;
+  color: #391578;
+  border-radius: 20px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* 학습 스타일 카드 */
+.learning-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.learning-between small {
+  color: #aaaab2;
+  font-size: 11px;
+}
+
+.learning-style {
+  margin-top: 22px;
+}
+
+.learning-style b {
+  font-size: 14px;
+}
+
+/* 중앙 기준선이 있는 그래프 */
+.learning-bar {
+  position: relative;
+  height: 9px;
+  border-radius: 10px;
+  background: #e8e8ee;
+  margin: 10px 0;
+}
+
+.learning-bar-fill {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: #d0a7ec;
+}
+
+.learning-bar-center {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  width: 1px;
+  height: 13px;
+  background: #9693a3;
+}
+
+.learning-bar-dot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+  border: 3px solid #d0a7ec;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.learning-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #a4a4ad;
+}
+
+.learning-axis .selected {
+  color: #b78adb;
+  font-weight: 600;
+}
+
+.learning-style-desc {
+  margin: 8px 0 0;
+  color: #85858d;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* 잘 맞아요 / 주의해요 */
+.learning-fit,
+.learning-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.learning-fit-icon,
+.learning-warning-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.learning-fit-icon {
+  color: #391578;
+  background: #f0e2fa;
+}
+
+.learning-warning-icon {
+  color: #ffffff;
+  background: #ff914d;
+}
+
+.learning-fit b {
+  color: #391578;
+  font-size: 13px;
+}
+
+.learning-warning b {
+  color: #ff914d;
+  font-size: 13px;
+}
+
+.learning-fit p,
+.learning-warning p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 3px 0 0;
+  word-break: keep-all;
+}
+
+/* 테스트 다시 하기 */
+.learning-retest {
+  border: none;
+  background: transparent;
+  color: #9999a5;
+  font-size: 12px;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+/* 하단 버튼 */
+.learning-footer {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 10px;
+  padding: 15px 22px;
+  background: #ffffff;
+  border-top: 1px solid #eeeeee;
+  z-index: 5;
+}
+
+.learning-footer button {
+  min-height: 52px;
+  border-radius: 13px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.learning-edit {
+  background: #ffffff;
+  color: #391578;
+  border: 1px solid #391578;
+}
+
+.learning-recommend {
+  background: #391578;
+  color: #ffffff;
+  border: 1px solid #391578;
+}
+
+.learning-footer button:disabled {
+  opacity: 0.5;
+}
+
+/* ===== 마이페이지 Figma 디자인 ===== */
+
+.phone.mypage {
+  background: #f4f5f9;
+}
+
+.phone .mypage-figma {
+  background: #f4f5f9;
+  padding: 20px 24px 32px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 상단 헤더 */
+
+.mypage-figma .mypage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0 12px;
+  margin: 0;
+}
+
+.mypage-figma .mypage-header h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #20212a;
+  margin: 0;
+  letter-spacing: -0.8px;
+}
+
+.mypage-figma .mp-theme {
+  border: none;
+  background: transparent;
+  color: #20212a;
+  padding: 0;
+  display: flex;
+}
+
+/* 흰색 카드 공통 */
+
+.mypage-figma .card {
+  background: #ffffff;
+  border: none;
+  border-radius: 22px;
+  padding: 20px;
+  margin: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+/* 최상단 사용자 정보 */
+
+.mypage-figma .mypage-user-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mypage-figma .mp-avatar-image {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.mypage-figma .mypage-avatar {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.mypage-figma .mp-user-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.mypage-figma .mp-user-text h2 {
+  font-size: 21px;
+  font-weight: 800;
+  margin: 0 0 5px;
+  color: #20212a;
+}
+
+.mypage-figma .mp-user-text p {
+  font-size: 11px;
+  color: #92929e;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.mypage-figma .mypage-edit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #f0e2fa;
+  color: #391578;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.mypage-figma .mypage-user-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 17px;
+}
+
+.mypage-figma .mypage-user-tags span {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #f0e2fa;
+  color: #391578;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mypage-figma .mypage-user-tags span:first-child {
+  background: #f4f5f8;
+  color: #85858d;
+  font-weight: 400;
+}
+
+/* 내 정보 카드 */
+
+.mypage-figma .mypage-info-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.mypage-figma .mypage-info-header h3 {
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.mypage-figma .mypage-info-header small {
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+.mypage-figma .mypage-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 53px;
+  padding: 13px 0;
+  box-sizing: border-box;
+  border-bottom: 1px solid #eeeeee;
+  font-size: 13px;
+}
+
+.mypage-figma .mypage-info-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.mypage-figma .mypage-info-row > span {
+  color: #74747e;
+  flex-shrink: 0;
+}
+
+.mypage-figma .mypage-info-row b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #20212a;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.mypage-figma .mypage-info-row svg {
+  color: #a1a1aa;
+  flex-shrink: 0;
+}
+
+.mypage-figma .mypage-info-row .mypage-locked {
+  color: #92929e;
+}
+
+.mypage-figma .mypage-info-row .mypage-email {
+  color: #391578;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* 진한 보라색 성향 프로필 카드 */
+
+.mypage-figma .mp-profile-card {
+  background: #391578;
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.mypage-figma .mp-profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mypage-figma .mp-profile-header small {
+  color: #e6d7f6;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.mypage-figma .mp-profile-header button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0;
+  cursor: pointer;
+}
+
+.mypage-figma .mp-profile-card h2 {
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.7px;
+  margin: 12px 0;
+  word-break: keep-all;
+}
+
+.mypage-figma .mp-profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.mypage-figma .mp-profile-tags span {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.mypage-figma .mp-retake {
+  width: 100%;
+  min-height: 45px;
+  background: rgba(255, 255, 255, 0.13);
+  border: none;
+  border-radius: 13px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 활동 내역 */
+
+.mypage-figma .mp-activity {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 18px 8px;
+}
+
+.mypage-figma .mp-activity button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid #eeeeee;
+  color: #20212a;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.mypage-figma .mp-activity button:last-child {
+  border-right: none;
+}
+
+.mypage-figma .mp-activity strong {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.mypage-figma .mp-activity button:first-child strong {
+  color: #391578;
+}
+
+.mypage-figma .mp-activity small {
+  color: #85858d;
+  font-size: 11px;
+}
+
+/* 설정 메뉴 */
+
+.mypage-figma .mp-menu {
+  padding: 8px 20px;
+}
+
+.mypage-figma .mp-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #eeeeee;
+  color: #20212a;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.mypage-figma .mp-menu button svg {
+  color: #92929e;
+}
+
+.mypage-figma .mp-menu button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.mypage-figma .mp-menu .mp-logout {
+  color: #92929e;
+  border-bottom: none;
+  cursor: pointer;
+}
+
+/* 메인 화면 캐릭터 크기 및 위치 */
+.phone.home .hero-animal {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: none;
+  padding: 0;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.phone.home .hero-animal .home-character {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  transform: none;
+  margin: 0;
+}
+
+.phone.home .hero {
+  overflow: hidden;
+}
