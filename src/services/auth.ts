@@ -1,3 +1,4 @@
+
 import api from "./api";
 
 // 회원가입 데이터 형식
@@ -6,7 +7,7 @@ interface SignupRequest {
   password: string;
   nickname: string;
   major: string;
-  gradeNum: string;
+  grade: string;
 }
 
 // 로그인 데이터 형식

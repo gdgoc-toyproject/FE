@@ -1,9 +1,12 @@
 
 import { useState, useEffect } from 'react';
+import { House, BookOpen, Heart, UserRound } from 'lucide-react';
 import './App.css';
 import Signup from './pages/Signup';
 import Login from './pages/Login';
 import Survey from './pages/Survey';
+import MyPage from './pages/MyPage';
+import Favorites from './pages/Favorites';
 import {
   getInterests,
   updateInterests
@@ -16,7 +19,8 @@ import {
 
 import {
   createRecommendation,
-  getRecommendation
+  getRecommendation,
+  getMyRecommendations
 } from './services/recommendation';
 import {
   getCourseDetail,
@@ -24,6 +28,13 @@ import {
   getSectionDetail,
   getCourseReviews
 } from './services/course';
+
+import {
+  addFavorite,
+  getFavorites,
+  deleteFavorite,
+  type Favorite
+} from './services/favorite';
 
 const fields = [
   '심리', '철학', '경제', '역사',
@@ -62,6 +73,8 @@ function Animal({ name }: { name: string }) {
 
 function App() {
   const [page, setPage] = useState('home');
+  const [detailBackPage, setDetailBackPage] =
+  useState<'recommendation' | 'favorites'>('recommendation');
 
   const [isLoggedIn, setIsLoggedIn] = useState(
     Boolean(sessionStorage.getItem('accessToken'))
@@ -92,7 +105,10 @@ const [profile, setProfile] = useState<{
   
   const [progress, setProgress] = useState(0);
   
-  const [saved, setSaved] = useState<number[]>([]);
+const [saved, setSaved] = useState<number[]>([]);
+const [favoriteLoading, setFavoriteLoading] = useState(true);
+const [favoriteSaving, setFavoriteSaving] = useState(false);
+const [favoriteError, setFavoriteError] = useState('');
 
   const [recommendedCourses, setRecommendedCourses] = useState<{
   recommendationItemId: number;
@@ -111,9 +127,12 @@ const [profile, setProfile] = useState<{
 
 const [recommendationLoading, setRecommendationLoading] = useState(false);
 const [recommendationError, setRecommendationError] = useState('');
-const [selectedCourse, setSelectedCourse] = useState<
-  (typeof recommendedCourses)[number] | null
->(null);
+const [selectedCourse, setSelectedCourse] =
+  useState<(typeof recommendedCourses)[number] | Favorite | null>(null);
+  const selectedRecommendation =
+  selectedCourse && 'matchScore' in selectedCourse
+    ? selectedCourse
+    : null;
 const [courseDetail, setCourseDetail] = useState<{
   courseId: number;
   courseCode: string;
@@ -239,6 +258,58 @@ setDetailError('');
     go('home');
   }
 
+// 기존 추천 결과 조회
+useEffect(() => {
+  if (!isLoggedIn) return;
+
+  if (page === 'recommendation' || page === 'mypage') {
+    void loadLatestRecommendation();
+  }
+}, [page, isLoggedIn]);
+
+// 기존 관심 과목 불러오기
+useEffect(() => {
+  if (
+    !isLoggedIn ||
+    (page !== 'detail' && page !== 'mypage')
+  ) return;
+
+  let active = true;
+
+  async function loadFavorites() {
+    setFavoriteLoading(true);
+    setFavoriteError('');
+
+    try {
+      const result = await getFavorites();
+
+      if (!active) return;
+
+      if (!result.success || !Array.isArray(result.data)) {
+        throw new Error('관심 과목 조회 실패');
+      }
+
+      setSaved(
+        result.data.map(item => item.sectionId)
+      );
+    } catch (error) {
+      if (!active) return;
+
+      console.error('관심 과목 조회 실패:', error);
+      setFavoriteError('관심 과목을 불러오지 못했어요.');
+    } finally {
+      if (active) {
+        setFavoriteLoading(false);
+      }
+    }
+  }
+
+  void loadFavorites();
+
+  return () => {
+    active = false;
+  };
+}, [isLoggedIn, page]);
   // 기존 관심 분야 불러오기
   useEffect(() => {
     if (page !== 'interest' || !isLoggedIn) return;
@@ -386,6 +457,53 @@ console.log('성향 분석 성공:', profileResult.data);
   go('result');
 }
 
+// 기존 추천 결과 불러오기
+async function loadLatestRecommendation() {
+  setRecommendationLoading(true);
+  setRecommendationError('');
+
+  try {
+    const history = await getMyRecommendations();
+
+    if (!history.success || !Array.isArray(history.data)) {
+      throw new Error('추천 기록 조회 실패');
+    }
+
+    const latest = history.data.find(
+      (item: { completedAt: string | null }) =>
+        item.completedAt != null
+    );
+
+    if (!latest) {
+      setRecommendedCourses([]);
+      return;
+    }
+
+    const result = await getRecommendation(
+      latest.recommendationId
+    );
+
+    if (
+      !result.success ||
+      !Array.isArray(result.data?.recommendations)
+    ) {
+      throw new Error('추천 결과 조회 실패');
+    }
+
+    setRecommendedCourses(result.data.recommendations);
+
+    console.log('기존 추천 결과 조회 성공:', result.data);
+  } catch (error) {
+    console.error('추천 결과 조회 실패:', error);
+    setRecommendationError(
+      '기존 추천 결과를 불러오지 못했어요.'
+    );
+  } finally {
+    setRecommendationLoading(false);
+  }
+}
+
+
 async function handleRecommendation() {
   if (!profile || recommendationLoading) return;
 
@@ -410,6 +528,14 @@ async function handleRecommendation() {
       }
 
       if (detail.data.status === 'COMPLETED') {
+        console.table(
+  detail.data.recommendations.map(
+    (item: (typeof recommendedCourses)[number]) => ({
+      courseName: item.courseName,
+      reason: item.reason
+    })
+  )
+);
         setRecommendedCourses(detail.data.recommendations ?? []);
         go('recommendation');
         return;
@@ -446,8 +572,11 @@ async function handleRecommendation() {
 }
 
 async function handleCourseClick(
-  item: (typeof recommendedCourses)[number]
+  item: (typeof recommendedCourses)[number] | Favorite
 ) {
+  setDetailBackPage(
+  page === 'favorites' ? 'favorites' : 'recommendation'
+);
   setSelectedCourse(item);
   setCourseDetail(null);
   setSections([]);
@@ -492,11 +621,13 @@ if (
   reviewsResult.success &&
   Array.isArray(reviewsResult.data?.reviews)
 ) {
-  setReviews(
-  reviewsResult.data.reviews.filter(
-    (review: { professorId: number }) =>
-      review.professorId === item.professorId
-  )
+ setReviews(
+  item.sectionId == null
+    ? reviewsResult.data.reviews
+    : reviewsResult.data.reviews.filter(
+        (review: { professorId: number }) =>
+          review.professorId === item.professorId
+      )
 );
 
   console.log(
@@ -507,15 +638,7 @@ if (
   console.warn('강의평 조회 실패');
 }
 
-const matchedSection = Array.isArray(sectionsResult.data)
-  ? sectionsResult.data.find(
-      (section: { professorId: number }) =>
-        section.professorId === item.professorId
-    )
-  : undefined;
-
-const targetSectionId =
-  item.sectionId ?? matchedSection?.sectionId;
+const targetSectionId = item.sectionId;
 
 if (targetSectionId != null) {
   const sectionResult = await getSectionDetail(
@@ -559,16 +682,53 @@ if (targetSectionId != null) {
   }
 }
 
-function toggleSave() {
-  if (!selectedCourse) return;
+async function toggleSave() {
+  if (
+    !selectedCourse ||
+    !isLoggedIn ||
+    favoriteLoading ||
+    favoriteSaving
+  ) return;
 
-  const itemId = selectedCourse.recommendationItemId;
+  const sectionId = selectedCourse.sectionId;
 
-  setSaved(old =>
-    old.includes(itemId)
-      ? old.filter(i => i !== itemId)
-      : [...old, itemId]
-  );
+  if (sectionId == null) {
+    setFavoriteError('분반 정보가 없는 과목은 저장할 수 없어요.');
+    return;
+  }
+
+  setFavoriteSaving(true);
+  setFavoriteError('');
+
+  try {
+    if (saved.includes(sectionId)) {
+      const result = await deleteFavorite(sectionId);
+
+      if (!result.success) {
+        throw new Error('관심 과목 삭제 실패');
+      }
+
+      setSaved(old =>
+        old.filter(id => id !== sectionId)
+      );
+    } else {
+      const result = await addFavorite(sectionId);
+
+      if (!result.success) {
+        throw new Error('관심 과목 등록 실패');
+      }
+
+      setSaved(old => [...old, sectionId]);
+    }
+  } catch (error) {
+    console.error('관심 과목 처리 실패:', error);
+
+    setFavoriteError(
+      '관심 과목 처리에 실패했어요. 다시 시도해주세요.'
+    );
+  } finally {
+    setFavoriteSaving(false);
+  }
 }
 
  
@@ -1110,12 +1270,21 @@ function toggleSave() {
         <div>
           <h3>{item.courseName}</h3>
 
-          <p className="muted small">
-            {item.professorName || '교수 정보 없음'}
-            {item.sectionNumber != null
-              ? ` · ${item.sectionNumber}분반`
-              : ''}
-          </p>
+         <p className="muted small">
+  {item.sectionId == null
+    ? '과목 단위 추천 · 분반 정보 부족'
+    : `${item.professorName || '교수 정보 없음'}${
+        item.sectionNumber != null
+          ? ` · ${item.sectionNumber}분반`
+          : ''
+      }`}
+</p>
+
+{item.sectionId == null && (
+  <small className="orange">
+    분반별 데이터가 부족하여 과목 단위로 추천되었어요.
+  </small>
+)}
         </div>
 
         <div className="score">
@@ -1129,9 +1298,9 @@ function toggleSave() {
           추천 이유
         </small>
 
-        <p>
-          {item.reason || '추천 이유 정보가 없어요.'}
-        </p>
+       <p className="recommendation-reason">
+  {item.reason || '추천 이유 정보가 없어요.'}
+</p>
       </div>
 
       <small className="orange">
@@ -1148,18 +1317,27 @@ function toggleSave() {
       {page === 'detail' && (
         <main className="screen gray">
           <header className="nav">
-            <button
-              onClick={() => go('recommendation')}
-            >
-              ‹
-            </button>
+          <button
+  onClick={() => go(detailBackPage)}
+>
+  ‹
+</button>
 
-            <button
-              className="purple"
-              onClick={toggleSave}
-            >
-              {saved.includes(selectedCourse?.recommendationItemId ?? -1) ? '♥' : '♡'}
-            </button>
+           <button
+  className="purple"
+  disabled={
+    favoriteLoading ||
+    favoriteSaving ||
+    detailLoading ||
+    !!favoriteError ||
+    selectedCourse?.sectionId == null
+  }
+  onClick={() => void toggleSave()}
+>
+  {saved.includes(selectedCourse?.sectionId ?? -1)
+    ? '♥'
+    : '♡'}
+</button>
           </header>
 
           {detailLoading && (
@@ -1227,10 +1405,11 @@ function toggleSave() {
     </p>
   )}
 </section> 
-          <section className="card match">
+         {selectedRecommendation && (
+  <section className="card match">
  <div className="match-ring">
   <span style={{ fontSize: '22px', whiteSpace: 'nowrap' }}>
-    {Number((selectedCourse?.matchScore ?? 0).toFixed(1))}
+   {Number(selectedRecommendation.matchScore.toFixed(1))}
     <span style={{ fontSize: '14px' }}>%</span>
   </span>
 </div>
@@ -1245,12 +1424,12 @@ function toggleSave() {
     </h3>
   </div>
 </section>
-
+)}
          <section className="card">
   <h3>이 과목이 맞는 이유</h3>
 
   <p>
-    {selectedCourse?.reason ||
+    {selectedRecommendation?.reason||
       '추천 이유 정보가 없어요.'}
   </p>
 </section>
@@ -1259,9 +1438,8 @@ function toggleSave() {
   <h3 className="orange">
     ● 미리 알아두세요
   </h3>
-
-  {selectedCourse?.cautions?.length ? (
-    selectedCourse.cautions.map((caution, index) => (
+{selectedRecommendation?.cautions?.length ? (
+  selectedRecommendation.cautions.map((caution, index) => (
       <p key={index}>· {caution}</p>
     ))
   ) : (
@@ -1346,19 +1524,48 @@ function toggleSave() {
         const feature =
           courseAnalysis.featureStatics?.[key];
 
-        return (
-          <div className="review" key={key}>
-            <div className="between">
-              <p>{label}</p>
+       return (
+  <div className="review" key={key}>
+    <div className="between">
+      <p>{label}</p>
 
-              <b className="purple">
-                {feature
-                  ? `${feature.mention_count}회 언급`
-                  : '정보 없음'}
-              </b>
-            </div>
-          </div>
-        );
+      <b className="purple">
+        {!feature || feature.mention_count === 0
+          ? '정보 없음'
+          : feature.present_count > 0 &&
+              feature.absent_count > 0
+            ? '의견 혼재'
+            : feature.present_count > 0
+              ? '있음'
+              : feature.absent_count > 0
+                ? '없음'
+                : '존재 여부 미확인'}
+      </b>
+    </div>
+
+    {feature && feature.mention_count > 0 && (
+      <div className="muted small">
+        <p>
+          있음 {feature.present_count ?? 0}회
+          {' · '}
+          없음 {feature.absent_count ?? 0}회
+        </p>
+
+        {Object.entries(
+          feature.value_distribution ?? {}
+        ).map(([value, count]) => (
+          <p key={value}>
+           {({
+  individual: '개인',
+  team: '팀',
+  group: '그룹'
+} as Record<string, string>)[value] || value}: {count}회
+          </p>
+        ))}
+      </div>
+    )}
+  </div>
+);
       })}
 
       <div className="note">
@@ -1373,18 +1580,76 @@ function toggleSave() {
   )}
 </section>
 
-          <div className="bottom">
-            <button
-              className="primary"
-              onClick={toggleSave}
-            >
-              {saved.includes(selectedCourse?.recommendationItemId ?? -1)
-                ? '✓ 관심 과목에 담았어요'
-                : '관심 과목에 담기'}
-            </button>
-          </div>
+         <div className="bottom">
+  {favoriteError && (
+    <p style={{ color: 'red' }}>
+      {favoriteError}
+    </p>
+  )}
+
+  <button
+    className="primary"
+    disabled={
+      favoriteLoading ||
+      favoriteSaving ||
+      detailLoading ||
+      selectedCourse?.sectionId == null
+    }
+    onClick={() => void toggleSave()}
+  >
+    {favoriteLoading
+      ? '관심 과목 확인 중...'
+      : favoriteSaving
+        ? '처리 중...'
+        : selectedCourse?.sectionId == null
+          ? '분반 정보 없음'
+          : saved.includes(selectedCourse.sectionId)
+            ? '✓ 관심 과목에 담았어요'
+            : '관심 과목에 담기'}
+  </button>
+</div>
         </main>
       )}
+    {/* 관심 과목 페이지 */}
+{page === 'favorites' && isLoggedIn && (
+  <Favorites onCourseClick={handleCourseClick} />
+)}
+     {/* 마이페이지 */}
+{page === 'mypage' && isLoggedIn && (
+  <MyPage
+    nickname={nickname}
+    profile={profile}
+    favoriteCount={saved.length}
+    recommendationCount={recommendedCourses.length}
+    onProfile={() => void loadLatestProfile()}
+    onRetakeSurvey={() => go('interest')}
+    onFavorites={() => go('favorites')}
+    onRecommendations={() => go('recommendation')}
+    onLogout={handleLogout}
+  />
+)}
+    
+     {/* 하단 네비게이션 바 */}
+{['home', 'recommendation', 'favorites', 'mypage'].includes(page) &&
+  isLoggedIn && (
+    <nav className="bottom-nav">
+      {[
+        { id: 'home', label: '홈', Icon: House },
+        { id: 'recommendation', label: '추천 과목', Icon: BookOpen },
+        { id: 'favorites', label: '관심', Icon: Heart },
+        { id: 'mypage', label: '마이', Icon: UserRound },
+      ].map(({ id, label, Icon }) => (
+        <button
+          key={id}
+          className={`bottom-nav-item ${page === id ? 'active' : ''}`}
+          onClick={() => go(id)}
+        >
+          <Icon />
+          <span>{label}</span>
+        </button>
+      ))}
+    </nav>
+)}
     </div>
   );
 }

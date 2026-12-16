@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { signup } from "../services/auth";
 
@@ -14,13 +15,31 @@ export default function Signup({
   const [password, setPassword] = useState("");
   const [nickname, setNickname] = useState("");
   const [major, setMajor] = useState("");
-  const [gradeNum, setGradeNum] = useState("1");
+  const [grade, setGrade] = useState("GRADE_1");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // 비밀번호 유효성 검증
+  const isValidPassword = (value: string) => {
+    return (
+      value.length >= 8 &&
+      /[A-Z]/.test(value) &&
+      /[a-z]/.test(value) &&
+      /[0-9]/.test(value) &&
+      /[^A-Za-z0-9\s]/.test(value)
+    );
+  };
+
   const handleSignup = async () => {
-    if (!email || !password || !nickname || !major) {
+    if (!email || !password || !nickname || !major || !grade) {
       setError("모든 정보를 입력해주세요.");
+      return;
+    }
+
+    if (!isValidPassword(password)) {
+      setError(
+        "비밀번호는 8자 이상이며 영문 대문자, 소문자, 숫자, 특수문자를 각각 1개 이상 포함해야 합니다."
+      );
       return;
     }
 
@@ -33,7 +52,7 @@ export default function Signup({
         password,
         nickname,
         major,
-        gradeNum,
+        grade,
       });
 
       if (result.success) {
@@ -84,6 +103,14 @@ export default function Signup({
           onChange={(e) => setPassword(e.target.value)}
         />
 
+        <p style={{
+          fontSize: "12px",
+          color: "#888",
+          margin: 0
+        }}>
+          8자 이상, 영문 대문자·소문자·숫자·특수문자 각각 1개 이상 포함
+        </p>
+
         <label>닉네임</label>
         <input
           type="text"
@@ -102,13 +129,15 @@ export default function Signup({
 
         <label>학년</label>
         <select
-          value={gradeNum}
-          onChange={(e) => setGradeNum(e.target.value)}
+          value={grade}
+          onChange={(e) => setGrade(e.target.value)}
         >
-          <option value="1">1학년</option>
-          <option value="2">2학년</option>
-          <option value="3">3학년</option>
-          <option value="4">4학년</option>
+          <option value="GRADE_1">1학년</option>
+          <option value="GRADE_2">2학년</option>
+          <option value="GRADE_3">3학년</option>
+          <option value="GRADE_4">4학년</option>
+          <option value="EXTRA_SEMESTER">초과학기</option>
+          <option value="OTHER">기타</option>
         </select>
 
         {error && (

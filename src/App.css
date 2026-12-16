@@ -776,3 +776,451 @@ p {
     gap: 4px;
   }
 }
+
+/* 하단 네비게이션 바 */
+.bottom-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
+  width: 100%;
+  min-height: 76px;
+  background: #ffffff;
+  border-top: 1px solid #e8e8ee;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 12px 16px 20px;
+  box-sizing: border-box;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0;
+}
+
+.bottom-nav-item svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 1.8;
+}
+
+.bottom-nav-item span {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.bottom-nav-item.active {
+  color: var(--purple);
+}
+
+.bottom-nav-item.active span {
+  font-weight: 700;
+}
+
+
+/* 마이페이지 */
+.mypage-screen {
+  padding-top: 20px;
+  gap: 16px;
+}
+
+.mypage-header {
+  padding: 4px 0 8px;
+}
+
+.mypage-header h2 {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* 사용자 프로필 */
+.mypage-user {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+}
+
+.mypage-avatar {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--light);
+  color: var(--purple);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.mypage-user h2 {
+  font-size: 19px;
+}
+
+/* 내 정보 */
+.mypage-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #eeeeF2;
+  font-size: 14px;
+}
+
+.mypage-info-row:last-child {
+  border-bottom: none;
+}
+
+.mypage-info-row span {
+  color: var(--muted);
+}
+
+.mypage-info-row b {
+  font-weight: 600;
+}
+
+/* 학습 성향 프로필 카드 */
+.mypage-profile-card {
+  background: var(--purple);
+  border-radius: 19px;
+  padding: 20px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mypage-profile-card small {
+  color: #e2c9f5;
+  font-size: 12px;
+}
+
+.mypage-profile-card h2 {
+  font-size: 20px;
+}
+
+.mypage-profile-card button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: none;
+  border-radius: 10px;
+  background: #ffffff20;
+  color: white;
+  padding: 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* 활동 내역 */
+.mypage-activity {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  padding: 18px 8px;
+}
+
+.mypage-activity button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid #eeeeF2;
+  color: var(--purple);
+  cursor: pointer;
+}
+
+.mypage-activity button:last-child {
+  border-right: none;
+}
+
+.mypage-activity strong {
+  font-size: 22px;
+}
+
+.mypage-activity small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* 설정 메뉴 */
+.mypage-menu {
+  gap: 0;
+  padding: 8px 18px;
+}
+
+.mypage-menu button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border: none;
+  border-bottom: 1px solid #eeeeF2;
+  background: transparent;
+  color: #292733;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.mypage-menu button span {
+  flex: 1;
+  text-align: left;
+}
+
+.mypage-menu button:last-child {
+  border-bottom: none;
+}
+
+.mypage-menu button svg:last-child {
+  color: var(--muted);
+}
+
+.mypage-menu button:disabled,
+.mypage-activity button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+/* 마이페이지 디자인 보정 */
+.mypage-profile-card h2 {
+  color: #ffffff;
+  font-size: 20px;
+  margin: 0;
+}
+
+.mypage-screen {
+  gap: 14px;
+}
+
+.mypage-screen .card {
+  gap: 8px;
+  border-radius: 20px;
+}
+
+.mypage-info-row {
+  padding: 10px 0;
+}
+
+.mypage-screen h2,
+.mypage-screen h3,
+.mypage-screen p {
+  margin: 0;
+}
+
+.mypage-activity {
+  padding: 16px 8px;
+}
+
+.mypage-menu button {
+  padding: 13px 0;
+}
+
+.mypage-menu {
+  gap: 0 !important;
+}
+
+/* 마이페이지 수정 버튼 */
+.mypage-edit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #f0e2fa;
+  color: #391578;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mypage-edit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 회원 정보 수정 영역 */
+.mypage-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mypage-edit-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+}
+
+.mypage-edit-form input,
+.mypage-edit-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+  color: #222;
+}
+
+.mypage-edit-form input:focus,
+.mypage-edit-form select:focus {
+  outline: none;
+  border-color: #391578;
+}
+
+/* 취소 및 저장 버튼 */
+.mypage-edit-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.mypage-edit-actions button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mypage-edit-actions button:first-child {
+  background: #f4f5f8;
+  color: #555;
+}
+
+.mypage-edit-actions button:last-child {
+  background: #391578;
+  color: #fff;
+}
+
+.mypage-edit-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mypage-edit-error {
+  color: #dc2626;
+  font-size: 12px;
+}
+
+.mypage-user {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.mypage-user-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mypage-user-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mypage-user-tags span {
+  background: #f0e2fa;
+  color: #391578;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mypage-user-tags span:first-child {
+  background: #f4f5f8;
+  color: #777;
+  font-weight: 400;
+}
+
+.mypage-info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.mypage-info-header small {
+  color: #92929e;
+  font-size: 11px;
+}
+
+.mypage-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  font-size: 13px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.mypage-info-row:last-child {
+  border-bottom: none;
+}
+
+.mypage-info-row b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.mypage-info-row b svg {
+  color: #92929e;
+}
+
+.mypage-info-row .mypage-locked {
+  color: #92929e;
+}
+
+.mypage-info-row.editable {
+  cursor: pointer;
+}
+
+.mypage-info-row .mypage-email {
+  color: #391578;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.favorite-delete-btn {
+  display: block;
+  width: 100%;
+  background: #f0e2fa;
+  color: #391578;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.favorite-delete-btn:hover {
+  background: #e5d2f5;
+}
+
+.recommendation-reason {
+  white-space: pre-line;
+  line-height: 1.7;
+}

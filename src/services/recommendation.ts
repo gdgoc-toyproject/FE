@@ -24,3 +24,12 @@ export const getRecommendation = async (
 
   return response.data;
 };
+
+// 내 추천 기록 조회
+export const getMyRecommendations = async () => {
+  const response = await api.get(
+    "/api/v1/users/me/recommendations"
+  );
+
+  return response.data;
+};
