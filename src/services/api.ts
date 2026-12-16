@@ -9,7 +9,9 @@ const api = axios.create({
 
 // API 요청 시 로그인 토큰 자동 전달
 api.interceptors.request.use((config) => {
-  const accessToken = sessionStorage.getItem("accessToken");
+  const accessToken =
+  sessionStorage.getItem("accessToken") ||
+  localStorage.getItem("accessToken");
 
   if (
     accessToken &&
@@ -30,6 +32,13 @@ api.interceptors.response.use(
       error.config?.url !== "/api/v1/auth/signup"
     ) {
       console.warn("인증에 실패했습니다.");
+      sessionStorage.removeItem("accessToken");
+sessionStorage.removeItem("nickname");
+
+localStorage.removeItem("accessToken");
+localStorage.removeItem("nickname");
+
+window.dispatchEvent(new Event("auth-expired"));
     }
 
     return Promise.reject(error);

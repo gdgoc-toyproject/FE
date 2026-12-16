@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import loginCharacters from "../assets/login-characters.png";
 import { login } from "../services/auth";
 
 interface LoginProps {
@@ -10,14 +12,17 @@ interface LoginProps {
 export default function Login({
   onSuccess,
   onSignup,
-  onBack,
 }: LoginProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
 
   const handleLogin = async () => {
+    if (loading) return;
+
     if (!email || !password) {
       setError("이메일과 비밀번호를 입력해주세요.");
       return;
@@ -33,88 +38,200 @@ export default function Login({
       });
 
       if (result.success && result.data?.accessToken) {
-        sessionStorage.setItem(
-          "accessToken",
-          result.data.accessToken
-        );
+       // 기존 로그인 정보 제거
+sessionStorage.removeItem("accessToken");
+sessionStorage.removeItem("nickname");
+localStorage.removeItem("accessToken");
+localStorage.removeItem("nickname");
 
-        sessionStorage.setItem(
-          "nickname",
-          result.data.nickname
-        );
+// 로그인 상태 유지 여부에 따라 저장소 선택
+const storage = rememberMe
+  ? localStorage
+  : sessionStorage;
+
+storage.setItem(
+  "accessToken",
+  result.data.accessToken
+);
+
+storage.setItem(
+  "nickname",
+  result.data.nickname
+);
 
         onSuccess();
       } else {
         setError("로그인에 실패했습니다.");
       }
     } catch {
-      setError("로그인에 실패했습니다. 이메일과 비밀번호를 확인해주세요.");
+      setError(
+        "로그인에 실패했습니다. 이메일과 비밀번호를 확인해주세요."
+      );
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <main className="screen">
-      <header className="nav">
-        <button onClick={onBack}>‹</button>
-        <b>로그인</b>
-        <span />
-      </header>
+    <main className="screen login-screen">
 
-      <h1>로그인</h1>
+      {/* 상단 캐릭터 영역 */}
+     <div className="login-hero">
+  <div className="login-characters">
+    <img
+      src={loginCharacters}
+      alt="학습 성향 캐릭터"
+      className="login-character-image"
+    />
+  </div>
+</div>
 
-      <p className="muted">
-        나에게 맞는 교양 과목을 찾아보세요.
-      </p>
+      {/* 로그인 제목 */}
+      <div className="login-heading">
+        <h1>
+          내 공부 스타일로
+          <br />
+          꼭 맞는 교양 찾기
+        </h1>
 
-      <div style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: "16px",
-        marginTop: "24px"
-      }}>
-        <label>이메일</label>
+        <p>
+          나의 학습 성향 프로필로 교양 과목을 추천받아요
+        </p>
+      </div>
+
+      {/* 로그인 입력 영역 */}
+      <form
+        className="login-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          void handleLogin();
+        }}
+      >
+        <label htmlFor="login-email">학교 이메일</label>
 
         <input
+          id="login-email"
           type="email"
-          placeholder="이메일을 입력해주세요"
+          placeholder="학번@sungshin.ac.kr"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          autoComplete="email"
         />
 
-        <label>비밀번호</label>
+        <label htmlFor="login-password">비밀번호</label>
 
-        <input
-          type="password"
-          placeholder="비밀번호를 입력해주세요"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+        <div className="login-password-wrap">
+          <input
+            id="login-password"
+            type={showPassword ? "text" : "password"}
+            placeholder="비밀번호를 입력하세요"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="current-password"
+          />
 
+          <button
+            type="button"
+            className="login-password-toggle"
+            onClick={() => setShowPassword(!showPassword)}
+            aria-label={
+              showPassword ? "비밀번호 숨기기" : "비밀번호 보기"
+            }
+          >
+            {showPassword
+              ? <Eye size={19} />
+              : <EyeOff size={19} />}
+          </button>
+        </div>
+<div className="login-options">
+  <label className="login-remember">
+    <input
+      type="checkbox"
+      checked={rememberMe}
+      onChange={(e) => setRememberMe(e.target.checked)}
+    />
+    <span>로그인 상태 유지</span>
+  </label>
+
+  <button
+    type="button"
+    className="login-find-password"
+    disabled
+  >
+    비밀번호 찾기
+  </button>
+</div>
         {error && (
-          <p style={{ color: "red" }}>{error}</p>
+          <p className="login-error">{error}</p>
         )}
 
         <button
-          className="primary"
-          onClick={handleLogin}
+          type="submit"
+          className="primary login-submit"
           disabled={loading}
         >
           {loading ? "로그인 중..." : "로그인"}
         </button>
+      </form>
 
-        <p className="muted center">
-          아직 계정이 없으신가요?
-        </p>
+      {/* 소셜 로그인 */}
+      <div className="login-social-divider">
+        <span />
+        <small>간편 로그인 하기</small>
+        <span />
+      </div>
 
-        <button
-          className="outline"
-          onClick={onSignup}
-        >
-          회원가입
+      <div className="login-social-buttons">
+       <button
+  className="social-google"
+  type="button"
+  aria-label="구글 로그인"
+  disabled
+>
+  <svg viewBox="0 0 48 48" width="25" height="25">
+    <path
+      fill="#EA4335"
+      d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+    />
+    <path
+      fill="#4285F4"
+      d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6C44.4 38.03 46.98 31.87 46.98 24.55z"
+    />
+    <path
+      fill="#FBBC05"
+      d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.28-3.13.78-4.59l-7.98-6.19A24 24 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78z"
+    />
+    <path
+      fill="#34A853"
+      d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+    />
+  </svg>
+</button>
+<button
+  className="social-kakao"
+  type="button"
+  aria-label="카카오 로그인"
+  disabled
+>
+  <svg viewBox="0 0 32 32" width="27" height="27">
+    <path
+      fill="#191919"
+      d="M16 4C8.8 4 3 8.5 3 14c0 3.6 2.4 6.7 6 8.5l-1.5 5 6.3-3.8c.7.1 1.5.2 2.2.2 7.2 0 13-4.5 13-10S23.2 4 16 4Z"
+    />
+  </svg>
+</button>
+
+      </div>
+
+      {/* 회원가입 이동 */}
+      <div className="login-signup">
+        <span>처음이신가요?</span>
+
+        <button onClick={onSignup}>
+          회원가입하기
         </button>
       </div>
+
     </main>
   );
 }

@@ -1224,3 +1224,587 @@ p {
   white-space: pre-line;
   line-height: 1.7;
 }
+
+/* ===== 로그인 화면 ===== */
+
+.login-screen {
+  background: #ffffff;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* 상단 캐릭터 배경 */
+.login-hero {
+  position: relative;
+  height: 210px;
+  background: #f0e2fa;
+  border-radius: 0 0 50% 50% / 0 0 24% 24%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 28px;
+}
+
+.login-back {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: transparent;
+  border: none;
+  color: #391578;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* 캐릭터 */
+.login-characters {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.login-characters span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: #d2a9ef;
+  border: 3px solid white;
+  border-radius: 50%;
+  font-size: 28px;
+  box-shadow: 0 3px 8px #00000015;
+}
+
+.login-characters span:nth-child(1) {
+  background: #f6a0a0;
+}
+
+.login-characters span:nth-child(2) {
+  background: #f5cc70;
+}
+
+.login-characters span:nth-child(3) {
+  width: 72px;
+  height: 72px;
+  background: #80c5f0;
+  font-size: 42px;
+}
+
+.login-characters span:nth-child(4) {
+  background: #91d6ad;
+}
+
+.login-characters span:nth-child(5) {
+  background: #f6d969;
+}
+
+/* 제목 */
+.login-heading {
+  text-align: center;
+  padding: 10px 20px 28px;
+}
+
+.login-heading h1 {
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #20212a;
+  margin: 0 0 12px;
+  letter-spacing: -1px;
+}
+
+.login-heading p {
+  font-size: 12px;
+  color: #92929e;
+  margin: 0;
+}
+
+/* 로그인 입력창 */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px;
+  gap: 10px;
+}
+
+.login-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #20212a;
+}
+
+.login-form input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: #f4f5f8;
+  color: #20212a;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.login-form input::placeholder {
+  color: #a0a0ac;
+}
+
+.login-form input:focus {
+  outline: none;
+  border-color: #391578;
+}
+
+/* 비밀번호 표시 버튼 */
+.login-password-wrap {
+  position: relative;
+}
+
+.login-password-wrap input {
+  padding-right: 48px;
+}
+
+.login-password-toggle {
+  position: absolute;
+  right: 14px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  color: #92929e;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* 로그인 버튼 */
+.login-submit {
+  width: 100%;
+  height: 54px;
+  background: #391578;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.login-error {
+  color: #dc2626;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* 간편 로그인 구분선 */
+.login-social-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 24px 14px;
+}
+
+.login-social-divider span {
+  flex: 1;
+  height: 1px;
+  background: #e5e5e5;
+}
+
+.login-social-divider small {
+  color: #92929e;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* 소셜 로그인 버튼 */
+.login-social-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.login-social-buttons button {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #dddddd;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-social-buttons .social-google {
+  color: #4285f4;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.login-social-buttons .social-kakao {
+  background: #fee500;
+  color: #191919;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* 회원가입 이동 */
+.login-signup {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 32px;
+  padding-bottom: 30px;
+}
+
+.login-signup span {
+  font-size: 12px;
+  color: #555;
+}
+
+.login-signup button {
+  background: transparent;
+  border: none;
+  color: #391578;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 로그인 캐릭터 이미지 크기 및 배경 수정 */
+.login-screen .login-hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border-radius: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.login-screen .login-hero::before,
+.login-screen .login-hero::after {
+  display: none;
+}
+
+.login-screen .login-characters {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  transform: none;
+}
+
+.login-screen img.login-character-image {
+  position: static;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  object-fit: contain;
+  transform: none;
+}
+
+/* 로그인 상태 유지 및 비밀번호 찾기 */
+.login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 6px;
+}
+
+.login-form .login-remember {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.login-form .login-remember input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  accent-color: #391578;
+  appearance: auto;
+  cursor: pointer;
+}
+
+.login-find-password {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #777;
+  font-size: 12px;
+}
+
+/* ===== 회원가입 화면 ===== */
+
+.signup-screen {
+  background: #ffffff;
+  padding: 24px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 상단 헤더 */
+.signup-header {
+  display: grid;
+  grid-template-columns: 28px 1fr 28px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.signup-header b {
+  text-align: center;
+  font-size: 16px;
+  color: #20212a;
+}
+
+.signup-header button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #20212a;
+  cursor: pointer;
+}
+
+/* 제목 및 설명 */
+.signup-heading {
+  margin-bottom: 28px;
+}
+
+.signup-heading h1 {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #20212a;
+  margin: 0 0 8px;
+}
+
+.signup-heading p {
+  font-size: 12px;
+  color: #92929e;
+  margin: 0;
+}
+
+/* 입력 영역 */
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.signup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.signup-field label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #20212a;
+}
+
+.signup-form .signup-field input {
+  width: 100%;
+  height: 52px;
+  box-sizing: border-box;
+  background: #f4f5f8;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 0 15px;
+  font-size: 14px;
+  color: #20212a;
+  margin: 0;
+}
+
+.signup-form input::placeholder {
+  color: #a0a0ac;
+}
+
+.signup-form .signup-field input:focus {
+  outline: none;
+  border-color: #391578;
+}
+
+/* 학교 고정 입력창 */
+.signup-school-badge {
+  background: #f0e2fa;
+  color: #391578;
+  border-radius: 5px;
+  font-size: 10px;
+  padding: 3px 6px;
+}
+
+.signup-school {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #eceef1;
+  color: #92929e;
+  height: 52px;
+  padding: 0 15px;
+  border-radius: 14px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+/* 비밀번호 입력창 */
+.signup-password-wrap {
+  position: relative;
+}
+
+.signup-form .signup-password-wrap input {
+  padding-right: 45px;
+}
+
+.signup-password-toggle {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #92929e;
+  cursor: pointer;
+}
+
+.signup-hint {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #92929e;
+}
+
+/* 학과 입력창 */
+.signup-major-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  background: #f4f5f8;
+  border: 1px solid #dddddf;
+  border-radius: 14px;
+  color: #92929e;
+}
+
+.signup-major-wrap:focus-within {
+  border-color: #391578;
+}
+
+.signup-form .signup-major-wrap input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.signup-form .signup-major-wrap input:focus {
+  border: none;
+  outline: none;
+}
+
+.signup-clear-major {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: #c4c5ce;
+  color: #ffffff;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* 학년 선택 버튼 */
+.signup-grade-buttons {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.signup-grade {
+  height: 44px;
+  padding: 0 2px;
+  border: 1px solid #dddddf;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #20212a;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.signup-grade.active {
+  background: #f0e2fa;
+  border-color: #391578;
+  color: #391578;
+  font-weight: 700;
+}
+
+/* 약관 동의 */
+.signup-agreement {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #20212a;
+  cursor: pointer;
+}
+
+.signup-form .signup-agreement input {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: #391578;
+  appearance: auto;
+  cursor: pointer;
+}
+
+/* 회원가입 버튼 */
+.signup-submit {
+  width: 100%;
+  height: 55px;
+  margin-top: 30px;
+  background: #391578;
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.signup-error {
+  color: #dc2626;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}

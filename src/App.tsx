@@ -72,17 +72,27 @@ function Animal({ name }: { name: string }) {
 }
 
 function App() {
-  const [page, setPage] = useState('home');
+const [page, setPage] = useState(
+  sessionStorage.getItem('accessToken') ||
+  localStorage.getItem('accessToken')
+    ? 'home'
+    : 'login'
+);
   const [detailBackPage, setDetailBackPage] =
   useState<'recommendation' | 'favorites'>('recommendation');
 
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    Boolean(sessionStorage.getItem('accessToken'))
-  );
+ const [isLoggedIn, setIsLoggedIn] = useState(
+  Boolean(
+    sessionStorage.getItem('accessToken') ||
+    localStorage.getItem('accessToken')
+  )
+);
 
-  const [nickname, setNickname] = useState(
-    sessionStorage.getItem('nickname') || ''
-  );
+ const [nickname, setNickname] = useState(
+  sessionStorage.getItem('nickname') ||
+  localStorage.getItem('nickname') ||
+  ''
+);
 
  const [interests, setInterests] = useState<string[]>([]);
 
@@ -219,17 +229,26 @@ function startProfile() {
     go('login');
   }
 }
-  // 로그인 성공 처리
- function handleLoginSuccess() {
+ // 로그인 성공 처리
+function handleLoginSuccess() {
   setIsLoggedIn(true);
-  setNickname(sessionStorage.getItem('nickname') || '');
-  void loadLatestProfile();
+
+  setNickname(
+    sessionStorage.getItem('nickname') ||
+    localStorage.getItem('nickname') ||
+    ''
+  );
+
+  go('home');
 }
 
   // 로그아웃 처리
   function handleLogout() {
-    sessionStorage.removeItem('accessToken');
-    sessionStorage.removeItem('nickname');
+  sessionStorage.removeItem('accessToken');
+  sessionStorage.removeItem('nickname');
+
+  localStorage.removeItem('accessToken');
+  localStorage.removeItem('nickname');
 
     setIsLoggedIn(false);
     setNickname('');
@@ -255,9 +274,23 @@ setDetailError('');
     setSaved([]);
    
 
-    go('home');
+   go('login');
+  }
+// 인증 만료 시 자동 로그아웃
+useEffect(() => {
+  function handleAuthExpired() {
+    handleLogout();
   }
 
+  window.addEventListener('auth-expired', handleAuthExpired);
+
+  return () => {
+    window.removeEventListener(
+      'auth-expired',
+      handleAuthExpired
+    );
+  };
+}, []);
 // 기존 추천 결과 조회
 useEffect(() => {
   if (!isLoggedIn) return;
@@ -826,21 +859,7 @@ async function toggleSave() {
                 약 5분 · 35개 질문
               </span>
 
-              {isLoggedIn ? (
-  <button
-    className="outline"
-    onClick={handleLogout}
-  >
-    로그아웃
-  </button>
-) : (
-  <button
-    className="outline"
-    onClick={() => go('login')}
-  >
-    로그인
-  </button>
-)}
+             
 </div>
 
             {isLoggedIn && (
