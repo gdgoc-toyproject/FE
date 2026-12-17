@@ -33,9 +33,10 @@ export default function Login({
 
     try {
       const result = await login({
-        email,
-        password,
-      });
+  email,
+  password,
+  rememberMe,
+});
 
       if (result.success && result.data?.accessToken) {
        // 기존 로그인 정보 제거

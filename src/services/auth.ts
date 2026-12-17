@@ -14,6 +14,7 @@ interface SignupRequest {
 interface LoginRequest {
   email: string;
   password: string;
+  rememberMe: boolean;
 }
 
 // 회원가입 API
@@ -32,6 +33,7 @@ export const login = async (data: LoginRequest) => {
 interface SocialLoginRequest {
   code: string;
   codeVerifier: string;
+  rememberMe: boolean;
 }
 
 // 소셜 로그인 인증 코드 교환 API
