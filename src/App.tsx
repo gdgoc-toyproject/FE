@@ -6,6 +6,8 @@ import Signup from './pages/Signup';
 import Login from './pages/Login';
 import OAuthCallback from './pages/OAuthCallback';
 import SocialProfile from './pages/SocialProfile';
+import ErrorScreen from './components/ErrorScreen';
+import ErrorNotice from './components/ErrorNotice';
 import { logout, withdraw } from './services/auth';
 import Survey from './pages/Survey';
 import MyPage from './pages/MyPage';
@@ -80,6 +82,7 @@ function Animal({ name }: { name: string }) {
 }
 
 function App() {
+  
 const [page, setPage] = useState(() => {
   if (window.location.pathname === '/oauth/callback') {
     return 'oauthCallback';
@@ -134,6 +137,31 @@ const [profile, setProfile] = useState<{
   const [interestError, setInterestError] = useState('');
   
   const [progress, setProgress] = useState(0);
+  const [recommendSort, setRecommendSort] = useState(0);
+  const [errorType, setErrorType] = useState<
+  'offline' | 'server' | 'analysis' | 'notFound' | null
+>(null);
+const [retryAnswerId, setRetryAnswerId] = useState<number | null>(null);
+const [isOffline, setIsOffline] = useState(!navigator.onLine);
+useEffect(() => {
+  const handleOffline = () => {
+    setIsOffline(true);
+  };
+
+  const handleOnline = () => {
+    setIsOffline(false);
+  };
+
+  window.addEventListener('offline', handleOffline);
+  window.addEventListener('online', handleOnline);
+
+  setIsOffline(!navigator.onLine);
+
+  return () => {
+    window.removeEventListener('offline', handleOffline);
+    window.removeEventListener('online', handleOnline);
+  };
+}, []);
   
 const [saved, setSaved] = useState<number[]>([]);
 const [favoriteLoading, setFavoriteLoading] = useState(true);
@@ -339,11 +367,10 @@ async function handleWithdraw() {
 // 인증 만료 시 자동 로그아웃
 useEffect(() => {
   function handleAuthExpired() {
-  clearLoginState();
-}
+    clearLoginState();
+  }
 
   window.addEventListener('auth-expired', handleAuthExpired);
-
   return () => {
     window.removeEventListener(
       'auth-expired',
@@ -554,8 +581,7 @@ useEffect(() => {
   }
 
 
-
- async function handleSurveyComplete(data: {
+async function handleSurveyComplete(data: {
   preferences: Record<string, number>;
   weights: Record<string, number>;
   avoidances: string[];
@@ -567,22 +593,56 @@ useEffect(() => {
   }
 
   const answerId = answerResult.data.answerId;
+  setRetryAnswerId(answerId);
 
   console.log('성향 테스트 저장 성공');
 
-  const profileResult = await analyzeProfile(answerId);
+  try {
+    const profileResult = await analyzeProfile(answerId);
 
-  if (!profileResult.success || !profileResult.data) {
-    throw new Error('성향 분석 실패');
+    if (!profileResult.success || !profileResult.data) {
+      throw new Error('성향 분석 실패');
+    }
+
+    setProfile(profileResult.data);
+
+    console.log('성향 분석 성공:', profileResult.data);
+
+    go('result');
+
+  } catch (error) {
+    console.error('성향 분석 실패:', error);
+
+    setErrorType(
+      !navigator.onLine ? 'offline' : 'analysis'
+    );
   }
-
-  setProfile(profileResult.data);
-
-console.log('성향 분석 성공:', profileResult.data);
-
-  go('result');
 }
 
+async function retryAnalysis() {
+  if (retryAnswerId === null) return;
+
+  try {
+    const result = await analyzeProfile(retryAnswerId);
+
+    if (!result.success || !result.data) {
+      throw new Error('성향 재분석 실패');
+    }
+
+    setProfile(result.data);
+    setRetryAnswerId(null);
+    setErrorType(null);
+
+    go('result');
+
+  } catch (error) {
+    console.error('성향 재분석 실패:', error);
+
+    setErrorType(
+      !navigator.onLine ? 'offline' : 'analysis'
+    );
+  }
+}
 // 기존 추천 결과 불러오기
 async function loadLatestRecommendation() {
   setRecommendationLoading(true);
@@ -678,6 +738,22 @@ async function handleRecommendation() {
 
   } catch (error) {
     console.error('AI 추천 실패:', error);
+    const status =
+  typeof error === 'object' &&
+  error !== null &&
+  'response' in error
+    ? (error.response as { status?: number })?.status
+    : undefined;
+
+if (!navigator.onLine) {
+  setErrorType('offline');
+  return;
+}
+
+if (status !== undefined && status >= 500 && status < 600) {
+  setErrorType('server');
+  return;
+}
     if (
   typeof error === 'object' &&
   error !== null &&
@@ -788,6 +864,18 @@ if (targetSectionId != null) {
 
   } catch (error) {
     console.error('과목 상세 조회 실패:', error);
+
+    const status =
+  typeof error === 'object' &&
+  error !== null &&
+  'response' in error
+    ? (error.response as { status?: number })?.status
+    : undefined;
+
+if (status === 404) {
+  setErrorType('notFound');
+  return;
+}
 
     if (
   typeof error === 'object' &&
@@ -974,9 +1062,51 @@ const selectedType = scores
   };
 });
 
+ if (errorType) {
   return (
-    <div className={`phone ${page}`}>
+    <ErrorScreen
+      type={errorType}
+      onRetry={() => {
+        if (!navigator.onLine) return;
 
+        if (
+          errorType === 'analysis' ||
+          (errorType === 'offline' && retryAnswerId !== null)
+        ) {
+          void retryAnalysis();
+          return;
+        }
+
+        setErrorType(null);
+
+        if (errorType === 'server') {
+          void handleRecommendation();
+        }
+      }}
+      onHome={() => {
+        setRetryAnswerId(null);
+        setErrorType(null);
+        go('home');
+      }}
+      onRecommendation={() => {
+        setRetryAnswerId(null);
+        setErrorType(null);
+        go('recommendation');
+      }}
+    />
+  );
+}
+
+return (
+  <div className={`phone ${page}`}>
+    {isOffline && (
+      <ErrorNotice
+        type="offline"
+        onRetry={() => {
+          setIsOffline(!navigator.onLine);
+        }}
+      />
+    )}
     {/* 소셜 로그인 콜백 화면 */}
 {page === 'oauthCallback' && (
   <OAuthCallback
@@ -1338,17 +1468,22 @@ const selectedType = scores
           {/* 학습 스타일 */}
           <section className="learning-card">
             <div className="learning-between">
-              <h3>7가지 학습 스타일</h3>
+              <h3>4가지 학습 스타일</h3>
               <small>28문항 기준</small>
             </div>
-
-            {styles.map(item => (
+{styles.slice(0, 4).map(item => (
               <div
                 className="learning-style"
                 key={item.id}
               >
                 <div className="learning-between">
-                  <b>{item.title}</b>
+                <b>
+  {item.title === '발표·토론' ? '발표'
+    : item.title === '협업 방식' ? '팀플'
+    : item.title === '평가 방식' ? '평가'
+    : item.title === '학습 스타일' ? '학습 방식'
+    : item.title}
+</b>
 
                   <span className="learning-score">
                     {item.label}{' '}
@@ -1492,7 +1627,7 @@ const selectedType = scores
 
       {/* 06 추천 교양 과목 */}
       {page === 'recommendation' && (
-        <main className="screen gray">
+       <main className="screen gray recommendation-page">
           <header className="nav">
             <button onClick={() => go('result')}>‹</button>
             <b>추천 교양 과목</b>
@@ -1533,10 +1668,17 @@ const selectedType = scores
   </span>
 </h3>
 
-          <div className="tags">
-  <span className="sort active">
-    적합도순
-  </span>
+          <div className="tags recommendation-sort">
+  {['적합도순', '후기 많은순', '과제 적은순'].map((label, index) => (
+    <button
+      key={label}
+      type="button"
+      className={`sort ${recommendSort === index ? 'active' : ''}`}
+      onClick={() => setRecommendSort(index)}
+    >
+      {label}
+    </button>
+  ))}
 </div>
 
          {recommendedCourses.length === 0 && (
@@ -1546,7 +1688,9 @@ const selectedType = scores
 )}
 
 {[...recommendedCourses]
-  .sort((a, b) => a.rankOrder - b.rankOrder)
+ .sort((a, b) => {
+  return b.matchScore - a.matchScore;
+})
   .map(item => (
     <section
   className="card course-card"
@@ -1635,10 +1779,16 @@ const selectedType = scores
   </p>
 )}
 
-{detailError && (
-  <p style={{ color: 'red' }}>
-    {detailError}
-  </p>
+{detailError && !detailLoading && (
+  <ErrorNotice
+    type="retry"
+    message={detailError}
+    onRetry={() => {
+      if (selectedCourse) {
+        void handleCourseClick(selectedCourse);
+      }
+    }}
+  />
 )}
 
 <div className="tags">
@@ -1867,12 +2017,16 @@ return (
   )}
 </section>
 
-     <div className="bottom detail-bottom">
-  {favoriteError && (   
-    <p style={{ color: 'red' }}>
-      {favoriteError}
-    </p>
-  )}
+ <div className="bottom detail-bottom">
+  {favoriteError && (
+    <div className="favorite-snackbar">
+      <ErrorNotice
+        type="snackbar"
+        message={favoriteError}
+        onClose={() => setFavoriteError('')}
+      />
+    </div>
+  )}   
 
   <button
     className="primary"

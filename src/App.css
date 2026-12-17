@@ -3471,3 +3471,428 @@ p {
   border: none !important;
   box-shadow: none !important;
 }
+
+/* 과목 상세 페이지 상단 태그 중앙 정렬 */
+.course-detail > .tags {
+  align-items: center;
+}
+
+.course-detail > .tags .tag,
+.course-detail > .tags .sort {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 12px;
+  line-height: 1;
+  box-sizing: border-box;
+}
+
+/* 추천 페이지 학습 성향 프로필 제목 */
+.banner h2 {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 8px 0 12px;
+}
+
+/* 추천 과목 정렬 버튼 */
+.recommendation-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 선택하지 않은 버튼 */
+.recommendation-sort .sort {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #777780;
+  border: 1px solid #e5e5e8;
+  border-radius: 30px;
+  padding: 9px 13px;
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+/* 선택한 버튼 */
+.recommendation-sort .sort.active {
+  background: #eee2f8;
+  color: #391578;
+  border-color: transparent;
+  font-weight: 700;
+}
+
+/* 추천 교양 과목 페이지 간격 */
+.recommendation-page {
+  padding: 12px 20px 0;
+  gap: 12px;
+}
+
+/* 학습 성향 프로필 카드 */
+.recommendation-page .banner {
+  padding: 18px 20px;
+  border-radius: 20px;
+  min-height: unset;
+  gap: 10px;
+}
+
+.recommendation-page .banner h2 {
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 8px 0;
+}
+
+.recommendation-page > h3 {
+  font-size: 17px;
+  margin: 8px 0 0;
+}
+
+/* 정렬 버튼 */
+.recommendation-page .recommendation-sort {
+  margin: 0 0 6px;
+  gap: 8px;
+}
+
+/* 추천 과목 카드 */
+.recommendation-page .course-card {
+  padding: 18px;
+  border-radius: 20px;
+  gap: 12px;
+  margin: 0;
+}
+
+.recommendation-page .course-card h3 {
+  font-size: 17px;
+  margin: 0 0 4px;
+  line-height: 1.4;
+}
+
+.recommendation-page .course-card .muted {
+  font-size: 12px;
+  margin: 0;
+}
+
+/* 추천 이유 박스 */
+.recommendation-page .course-card .note {
+  padding: 12px;
+  border-radius: 12px;
+  margin: 0;
+}
+
+.recommendation-page .recommendation-reason {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 5px 0 0;
+}
+
+/* 주의사항 */
+.recommendation-page .course-card .orange {
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* 학습 성향 결과 카드 간격 */
+.learning-card {
+  padding: 18px 16px;
+  border-radius: 20px;
+}
+
+.learning-card h3 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.learning-style {
+  padding: 0;
+  margin-top: 14px;
+  margin-bottom: 0;
+}
+
+.learning-style .learning-between b {
+  font-size: 14px;
+}
+
+.learning-score {
+  font-size: 11px;
+  padding: 4px 9px;
+}
+
+.learning-bar {
+  height: 7px;
+  margin: 8px 0 5px;
+}
+
+.learning-axis {
+  font-size: 11px;
+}
+
+.learning-style-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 6px 0 0;
+}
+
+/* 오류 화면 전체 */
+.error-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100dvh;
+  padding: 24px;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+/* 캐릭터 및 안내 문구 영역 */
+.error-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 0 32px;
+}
+
+/* 캐릭터 바깥쪽 연보라색 원 */
+.error-character {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: #f4ebfc;
+  margin-bottom: 30px;
+}
+
+/* 캐릭터 안쪽 연보라색 원 */
+.error-character::before {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  background: #e9d7f8;
+}
+
+/* 캐릭터 이미지 */
+.error-character img {
+  position: relative;
+  width: 134px;
+  height: 134px;
+  object-fit: cover;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* 캐릭터 오른쪽 아래 오류 아이콘 */
+.error-symbol {
+  position: absolute;
+  right: 4px;
+  bottom: 8px;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #391578;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+/* 인터넷 연결 오류, 404 오류 아이콘 */
+.error-symbol.offline,
+.error-symbol.notFound {
+  background: #ff8b36;
+}
+
+/* 오류 제목 */
+.error-content h2 {
+  color: #191b27;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+
+/* 오류 설명 */
+.error-content p {
+  color: #777b87;
+  font-size: 14px;
+  line-height: 1.7;
+  word-break: keep-all;
+  max-width: 320px;
+  margin: 0;
+}
+
+/* 오류 코드 */
+.error-content small {
+  color: #a0a3ad;
+  font-size: 12px;
+  margin-top: 16px;
+}
+
+/* 하단 버튼 영역 */
+.error-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 10px;
+}
+
+.error-primary,
+.error-secondary {
+  width: 100%;
+  min-height: 56px;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.error-primary {
+  background: #391578;
+  color: #ffffff;
+  border: none;
+}
+
+.error-secondary {
+  background: #ffffff;
+  color: #391578;
+  border: 1.5px solid #391578;
+}
+
+/* 성향 분석 실패의 나중에 할게요 버튼 */
+.error-screen:has(.error-symbol.analysis)
+.error-secondary {
+  min-height: 24px;
+  border: none;
+  background: transparent;
+  color: #777b87;
+  font-size: 13px;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+/* 인터넷 연결 끊김 배너 */
+.notice-offline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #FFF0DD;
+  color: #B86B25;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.notice-offline button {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: #B86B25;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* 하단 스낵바 */
+.notice-snackbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #303039;
+  color: #FFFFFF;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.notice-snackbar button {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+/* 입력 오류 안내 */
+.notice-input {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #E34B4B;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+/* 다시 불러오기 카드 */
+.notice-retry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 16px;
+  background: #FFFFFF;
+  border: 1px solid #E8E5ED;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.notice-retry > svg {
+  color: #CBA7ED;
+}
+
+.notice-retry b {
+  color: #20212A;
+  font-size: 15px;
+}
+
+.notice-retry p {
+  color: #8A8A96;
+  font-size: 12px;
+  margin: 0;
+}
+
+.notice-retry button {
+  background: #EEE2F8;
+  color: #391578;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 관심 과목 오류 스낵바 */
+.favorite-snackbar {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 390px;
+  z-index: 1000;
+}
+
+.favorite-snackbar .notice-snackbar {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}

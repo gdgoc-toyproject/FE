@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import loginCharacters from "../assets/login-characters.png";
 import { login } from "../services/auth";
+import ErrorNotice from '../components/ErrorNotice';
 
 interface LoginProps {
   onSuccess: () => void;
@@ -198,9 +199,12 @@ storage.setItem(
     비밀번호 찾기
   </button>
 </div>
-        {error && (
-          <p className="login-error">{error}</p>
-        )}
+       {error && (
+  <ErrorNotice
+    type="input"
+    message={error}
+  />
+)}
 
         <button
           type="submit"

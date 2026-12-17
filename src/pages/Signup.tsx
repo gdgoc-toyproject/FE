@@ -8,6 +8,7 @@ import {
   X
 } from "lucide-react";
 import { signup } from "../services/auth";
+import ErrorNotice from '../components/ErrorNotice';
 
 interface SignupProps {
   onSuccess: () => void;
@@ -20,7 +21,7 @@ const grades = [
   { value: "GRADE_3", label: "3학년" },
   { value: "GRADE_4", label: "4학년" },
   { value: "EXTRA_SEMESTER", label: "5학년+" },
-  { value: "OTHER", label: "기타" },
+  
 ];
 
 export default function Signup({
@@ -302,10 +303,11 @@ export default function Signup({
         </label>
 
         {error && (
-          <p className="signup-error">
-            {error}
-          </p>
-        )}
+  <ErrorNotice
+    type="input"
+    message={error}
+  />
+)}
 
         {/* 회원가입 버튼 */}
         <button
