@@ -197,7 +197,7 @@ const [courseAnalysis, setCourseAnalysis] = useState<{
   }>;
   analyzedAt: string;
 } | null>(null);
-const [sections, setSections] = useState<{
+const [, setSections] = useState<{
   sectionId: number;
   courseId: number;
   professorId: number;
@@ -207,7 +207,7 @@ const [sections, setSections] = useState<{
   semester: string;
 }[]>([]);
  
- const [reviews, setReviews] = useState<{
+ const [, setReviews] = useState<{
   reviewId: number;
   courseId: number;
   sectionId: number | null;
@@ -1210,10 +1210,10 @@ const selectedType = scores
             <div
               className="ring"
               style={{
-                background: `conic-gradient(
-                  #391578 ${progress}%,
-                  #eadbf7 0
-                )`
+               background: `conic-gradient(
+  #CBA7ED ${Math.max(0, Math.min(100, selectedRecommendation?.matchScore ?? 0))}%,
+  #EAE4F2 0
+)`
               }}
             >
               <div>
@@ -1601,10 +1601,11 @@ const selectedType = scores
         </main>
       )}
 
-      {/* 07 과목 상세 정보 */}
-      {page === 'detail' && (
-        <main className="screen gray">
-          <header className="nav">
+     
+     {/* 07 과목 상세 정보 */}
+{page === 'detail' && (
+  <main className="screen gray course-detail">
+    <header className="nav course-detail-nav">
           <button
   onClick={() => go(detailBackPage)}
 >
@@ -1656,125 +1657,89 @@ const selectedType = scores
   {courseDetail?.courseName ||
     selectedCourse?.courseName}
 </h1>
-
-<p>
-  {selectedCourse?.professorName || '교수 정보 없음'}
+<p className="course-detail-meta">
+  {selectedCourse?.professorName
+    ? `${selectedCourse.professorName} 교수`
+    : '교수 정보 없음'}
 
   {selectedCourse?.sectionNumber != null
-    ? ` · ${selectedCourse.sectionNumber}분반`
+    ? ` · ${String(selectedCourse.sectionNumber).padStart(2, '0')}분반`
+    : ''}
+
+  {courseDetail?.credits != null
+    ? ` · ${courseDetail.credits}학점`
     : ''}
 </p>
 
 <p className="muted small">
   {courseDetail?.description || '과목 소개 정보 없음'}
 </p>
-         <section className="card">
-  <h3>교수자 및 분반 정보</h3>
-
-  {detailLoading ? (
-    <p className="muted">
-      분반 정보를 불러오는 중이에요...
-    </p>
-  ) : sections.length > 0 ? (
-    sections.map(section => (
-      <div className="note" key={section.sectionId}>
-        <b>{section.professorName}</b>
-
-        <p className="muted small">
-          {section.sectionNumber}분반 ·
-          {' '}{section.year}년
-          {' '}{section.semester}
-        </p>
+        
+   
+    {selectedRecommendation && (
+  <section className="card detail-match">
+    <div
+      className="detail-match-ring"
+      style={{
+        background: `conic-gradient(
+  #CBA7ED ${Math.max(0, Math.min(100, selectedRecommendation.matchScore))}%,
+  #EAE4F2 0
+)`
+      }}
+    >
+      <div className="detail-match-inner">
+        <strong>
+          {Math.round(selectedRecommendation.matchScore)}%
+        </strong>
       </div>
-    ))
-  ) : (
-    <p className="muted">
-      표시할 분반 정보가 없어요.
-    </p>
-  )}
-</section> 
-         {selectedRecommendation && (
-  <section className="card match">
- <div className="match-ring">
-  <span style={{ fontSize: '22px', whiteSpace: 'nowrap' }}>
-   {Number(selectedRecommendation.matchScore.toFixed(1))}
-    <span style={{ fontSize: '14px' }}>%</span>
-  </span>
+    </div>
+
+   <div className="detail-match-text">
+  <small>적합도</small>
+  <h3>
+    내 학습 성향 프로필과
+    <br />
+    잘 맞는 과목이에요
+  </h3>
+  <p>'{selectedType?.name || '나의 학습 성향'}' 기준</p>
 </div>
-
-  <div>
-    <small className="muted">적합도</small>
-
-    <h3>
-      내 학습 성향 프로필과의
-      <br />
-      AI 분석 적합도예요
-    </h3>
-  </div>
-</section>
+  </section>
 )}
-         <section className="card">
+      <section className="card detail-reasons">
   <h3>이 과목이 맞는 이유</h3>
 
-  <p>
-    {selectedRecommendation?.reason||
-      '추천 이유 정보가 없어요.'}
-  </p>
-</section>
-
-<section className="card warning">
-  <h3 className="orange">
-    ● 미리 알아두세요
-  </h3>
-{selectedRecommendation?.cautions?.length ? (
-  selectedRecommendation.cautions.map((caution, index) => (
-      <p key={index}>· {caution}</p>
-    ))
+  {selectedRecommendation?.reason ? (
+    <div className="detail-reason-row">
+      <span className="detail-reason-check">✓</span>
+      <p>{selectedRecommendation.reason}</p>
+    </div>
   ) : (
-    <p>주의사항 없음</p>
-  )}
-</section>
-
-<section className="card">
-  <div className="between">
-    <h3>실제 강의평</h3>
-
-    <small className="muted">
-      {reviews.length}개
-    </small>
-  </div>
-
-  {detailLoading ? (
     <p className="muted">
-      강의평을 불러오는 중이에요...
+      추천 이유 정보가 없어요.
     </p>
-  ) : reviews.length > 0 ? (
-    reviews.map(review => (
-      <div className="note" key={review.reviewId}>
-        <b>{review.professorName}</b>
+  )}
+</section>  
 
-        {review.rating != null && (
-          <p className="purple">
-            ★ {review.rating}
-          </p>
-        )}
+{!!selectedRecommendation?.cautions?.length && (
+  <section className="card detail-warning">
+    <h3>
+      <span>⚠</span> 미리 알아두세요
+    </h3>
 
-        <p>{review.content}</p>
-
-        <small className="muted">
-          {review.createdAt.slice(0, 10)}
-        </small>
+    {selectedRecommendation.cautions.map((caution, index) => (
+      <div className="detail-warning-row" key={index}>
+        <span>•</span>
+        <p>{caution}</p>
       </div>
-    ))
-  ) : (
-    <p className="muted">
-      등록된 강의평이 없어요.
-    </p>
-  )}
-</section>
+    ))}
+  </section>
+)}
+
+
+
          <section className="card">
   <div className="between">
-    <h3>강의평 AI 분석</h3>
+    <h3>후기 근거</h3>
 
     {courseAnalysis && (
       <small className="muted">
@@ -1795,61 +1760,95 @@ const selectedType = scores
         </p>
       )}
 
-      {[
-        ['assignment_regular', '정기 과제'],
-        ['exam', '시험'],
-        ['exam_difficulty', '시험 난이도'],
-        ['presentation', '발표'],
-        ['team_project', '팀플'],
-        ['group_activity', '그룹 활동'],
-        ['group_assignment', '그룹 과제'],
-        ['workload', '학습 부담'],
-        ['feedback', '교수님 피드백'],
-        ['professor_kindness', '교수님 친절도'],
-        ['question_response', '질문 응답'],
-        ['student_care', '학생 관리']
-      ].map(([key, label]) => {
+     {[
+  ['assignment_regular', '정기 과제'],
+  ['exam_difficulty', '시험 난이도'],
+  ['presentation', '발표'],
+  ['team_project', '팀플']
+].map(([key, label]) => {
         const feature =
-          courseAnalysis.featureStatics?.[key];
+  courseAnalysis.featureStatics?.[key];
 
-       return (
-  <div className="review" key={key}>
-    <div className="between">
-      <p>{label}</p>
+const present = feature?.present_count ?? 0;
+const absent = feature?.absent_count ?? 0;
+const total = present + absent;
 
-      <b className="purple">
-        {!feature || feature.mention_count === 0
-          ? '정보 없음'
-          : feature.present_count > 0 &&
-              feature.absent_count > 0
-            ? '의견 혼재'
-            : feature.present_count > 0
-              ? '있음'
-              : feature.absent_count > 0
-                ? '없음'
-                : '존재 여부 미확인'}
+const dominantCount = Math.max(present, absent);
+
+let percentage =
+  total > 0
+    ? Math.round((dominantCount / total) * 100)
+    : null;
+
+let statusText =
+  total === 0
+    ? '정보 없음'
+    : present === absent
+      ? '의견이 나뉘어요'
+      : present > absent
+        ? '있어요'
+        : '없어요';
+
+if (key === 'exam_difficulty') {
+  const values = Object.entries(
+    feature?.value_distribution ?? {}
+  )
+    .filter(([, count]) => count > 0)
+    .sort((a, b) => b[1] - a[1]);
+
+  const valueTotal = values.reduce(
+    (sum, [, count]) => sum + count,
+    0
+  );
+
+  if (values.length > 0 && valueTotal > 0) {
+    const [value, count] = values[0];
+
+    const labels: Record<string, string> = {
+      easy: '쉬워요',
+      normal: '보통이에요',
+      medium: '보통이에요',
+      moderate: '보통이에요',
+      hard: '어려워요'
+    };
+
+    statusText =
+      values[1]?.[1] === count
+        ? '의견이 나뉘어요'
+        : labels[value] || '분류 확인 필요';
+
+    percentage = Math.round(
+      (count / valueTotal) * 100
+    );
+  } else {
+    statusText = '정보 없음';
+    percentage = null;
+  }
+}
+return (
+  <div className="detail-evidence-row" key={key}>
+    <div className="detail-evidence-header">
+      <span className="detail-evidence-label">
+        {label}
+      </span>
+
+      <b className="detail-analysis-status">
+        {statusText}
       </b>
+
+      {percentage !== null && (
+        <span className="detail-analysis-percent">
+          {percentage}%
+        </span>
+      )}
     </div>
 
-    {feature && feature.mention_count > 0 && (
-      <div className="muted small">
-        <p>
-          있음 {feature.present_count ?? 0}회
-          {' · '}
-          없음 {feature.absent_count ?? 0}회
-        </p>
-
-        {Object.entries(
-          feature.value_distribution ?? {}
-        ).map(([value, count]) => (
-          <p key={value}>
-           {({
-  individual: '개인',
-  team: '팀',
-  group: '그룹'
-} as Record<string, string>)[value] || value}: {count}회
-          </p>
-        ))}
+    {percentage !== null && (
+      <div className="detail-analysis-track">
+        <div
+          className="detail-analysis-fill"
+          style={{ width: `${percentage}%` }}
+        />
       </div>
     )}
   </div>
@@ -1868,8 +1867,8 @@ const selectedType = scores
   )}
 </section>
 
-         <div className="bottom">
-  {favoriteError && (
+     <div className="bottom detail-bottom">
+  {favoriteError && (   
     <p style={{ color: 'red' }}>
       {favoriteError}
     </p>

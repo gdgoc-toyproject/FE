@@ -2949,3 +2949,525 @@ p {
 .signup-email-verified svg {
   flex-shrink: 0;
 }
+
+/* 과목 상세 페이지 전용 디자인 */
+.screen.course-detail {
+  padding: 20px 22px 24px;
+  gap: 14px;
+}
+
+/* 상단 뒤로가기 및 하트 버튼 */
+.course-detail .course-detail-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.course-detail-nav button {
+  font-size: 24px;
+  padding: 0;
+}
+
+.course-detail-nav button:last-child {
+  color: #20212a;
+}
+
+/* 과목 제목 */
+.course-detail > h1 {
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* 교수 및 과목 정보 */
+.course-detail > p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* 상세 페이지 카드 */
+.course-detail > .card {
+  padding: 18px;
+  margin: 0;
+  border-radius: 18px;
+}
+
+.course-detail .card h3 {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+.course-detail .card p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 6px 0;
+}
+
+/* 교수자 및 분반 정보 접기 */
+.course-detail .detail-sections {
+  padding: 14px 16px;
+}
+
+.detail-sections summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.detail-sections summary::-webkit-details-marker {
+  display: none;
+}
+
+.detail-sections summary::after {
+  content: '⌄';
+  font-size: 20px;
+  color: #777;
+}
+
+.detail-sections[open] summary::after {
+  content: '⌃';
+}
+
+.detail-sections[open] summary {
+  margin-bottom: 12px;
+}
+
+.detail-sections .note {
+  margin-top: 8px;
+}
+
+/* 과목 상세 적합도 카드 */
+.course-detail .detail-match {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+}
+
+/* 적합도 원형 그래프 */
+.detail-match-ring {
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-match-inner {
+  width: 70px;
+  height: 70px;
+  background: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-match-inner strong {
+  font-size: 20px;
+  color: #b995db;
+}
+
+/* 적합도 설명 */
+.detail-match-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.detail-match-text small {
+  font-size: 12px;
+  color: #92929e;
+}
+
+.course-detail .detail-match-text h3 {
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 5px 0;
+}
+
+.course-detail .detail-match-text p {
+  font-size: 11px;
+  color: #92929e;
+  margin: 0;
+}
+
+/* 이 과목이 맞는 이유 */
+.course-detail .detail-reasons {
+  padding: 18px;
+}
+
+.course-detail .detail-reasons h3 {
+  margin: 0 0 14px;
+}
+
+/* 추천 이유 한 줄 */
+.detail-reason-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* 보라색 체크 아이콘 */
+.detail-reason-check {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #eee5fa;
+  color: #391578;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 추천 이유 문장 */
+.course-detail .detail-reason-row p {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #20212a;
+  margin: 0;
+}
+
+/* 미리 알아두세요 카드 */
+.course-detail .detail-warning {
+  background: #fff5eb;
+  border: 1px solid #f5dfc6;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+/* 주의사항 제목 */
+.course-detail .detail-warning h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #c88736;
+  margin: 0 0 10px;
+}
+
+/* 주의사항 항목 */
+.detail-warning-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.detail-warning-row > span {
+  color: #d69b54;
+  flex-shrink: 0;
+}
+
+.course-detail .detail-warning-row p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #956b3c;
+  margin: 0;
+}
+
+/* 실제 강의평 접기·펼치기 */
+.course-detail .detail-reviews {
+  padding: 16px;
+}
+
+.detail-reviews summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.detail-reviews summary::-webkit-details-marker {
+  display: none;
+}
+
+.detail-reviews summary small {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 400;
+  color: #92929e;
+}
+
+.detail-reviews summary::after {
+  content: '⌄';
+  font-size: 20px;
+  color: #92929e;
+}
+
+.detail-reviews[open] summary::after {
+  content: '⌃';
+}
+
+.detail-reviews[open] summary {
+  margin-bottom: 14px;
+}
+
+/* 개별 강의평 카드 */
+.detail-reviews .note {
+  background: #f5f5f8;
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 10px;
+}
+
+.course-detail .detail-reviews .note p {
+  color: #333333;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* 강의평 AI 분석 막대 그래프 */
+.detail-analysis-graph {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+/* 그래프 전체 배경 */
+.detail-analysis-track {
+  flex: 1;
+  height: 8px;
+  background: #eeeaf4;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* 그래프 보라색 영역 */
+.detail-analysis-fill {
+  height: 100%;
+  background: #b995db;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+/* 퍼센트 숫자 */
+.detail-analysis-percent {
+  min-width: 36px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #391578;
+  text-align: right;
+}
+
+/* 분석 항목 사이 간격 */
+.course-detail .review {
+  padding: 12px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.course-detail .review .between p {
+  font-weight: 600;
+  color: #20212a;
+  margin: 0;
+}
+
+/* 과목 상세 하단 버튼 */
+.course-detail .detail-bottom {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  background: #f4f5f8;
+  padding: 12px 0 16px;
+  margin-top: auto;
+}
+
+.course-detail .detail-bottom .primary {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 14px;
+  background: #391578;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.course-detail .detail-bottom .primary:disabled {
+  opacity: 0.5;
+}
+
+/* 피그마 상세 페이지 디자인 */
+.screen.course-detail {
+  background: #f4f6fa;
+  padding: 12px 20px 0;
+  gap: 16px;
+}
+
+/* 상단 네비게이션 */
+.course-detail .course-detail-nav {
+  margin: 0 0 8px;
+  min-height: 24px;
+}
+
+.course-detail .course-detail-nav button {
+  font-size: 22px;
+}
+
+/* 과목명 */
+.course-detail > h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.3;
+}
+
+/* 교수자 정보 */
+.course-detail > .course-detail-meta {
+  font-size: 13px;
+  font-weight: 600;
+  color: #20212a;
+}
+
+/* 공통 카드 */
+.course-detail > .card {
+  background: #ffffff;
+  border-radius: 20px;
+  border: none;
+  box-shadow: none;
+  padding: 20px;
+}
+
+.course-detail .card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.course-detail .card p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* 적합도 원형 그래프 */
+.course-detail .detail-match-ring {
+  width: 76px;
+  height: 76px;
+}
+
+.course-detail .detail-match-inner {
+  width: 64px;
+  height: 64px;
+}
+
+.course-detail .detail-match-inner strong {
+  font-size: 18px;
+  color: #c5a3e8;
+}
+
+/* 주의사항 */
+.course-detail > .detail-warning {
+  background: #fff2e6;
+  padding: 18px;
+}
+
+.course-detail .detail-warning h3 {
+  color: #ed9148;
+}
+
+.course-detail .detail-warning-row p {
+  color: #333333;
+}
+
+/* 후기 근거 그래프 */
+.course-detail .detail-analysis-track {
+  height: 6px;
+  background: #e7e7ed;
+}
+
+.course-detail .detail-analysis-fill {
+  background: #cba7ed;
+}
+
+.course-detail .review {
+  border-bottom: none;
+  padding: 8px 0;
+}
+
+/* 하단 버튼 */
+.course-detail .detail-bottom {
+  background: #ffffff;
+  padding: 14px 0 16px;
+}
+
+.course-detail .detail-bottom .primary {
+  background: #3a1780;
+  min-height: 54px;
+  border-radius: 14px;
+}
+
+/* 후기 근거 항목 */
+.detail-evidence-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+/* 항목명, 상태, 퍼센트 한 줄 배치 */
+.detail-evidence-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 항목명 */
+.detail-evidence-label {
+  font-size: 13px;
+  color: #777780;
+}
+
+/* 분석 상태 */
+.detail-analysis-status {
+  font-size: 13px;
+  font-weight: 700;
+  color: #20212a;
+}
+
+/* 오른쪽 퍼센트 */
+.detail-evidence-header .detail-analysis-percent {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: #391578;
+}
+
+/* 막대 그래프 배경 */
+.detail-evidence-row .detail-analysis-track {
+  flex: none;
+  width: 100%;
+  height: 7px;
+  background: #e6e6ed;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* 막대 그래프 색상 */
+.detail-evidence-row .detail-analysis-fill {
+  height: 100%;
+  background: #cba7ed;
+  border-radius: 20px;
+}
+
+.course-detail .detail-match-ring {
+  border: none !important;
+  box-shadow: none !important;
+}
