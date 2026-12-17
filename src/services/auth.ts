@@ -44,3 +44,15 @@ export const socialLogin = async (data: SocialLoginRequest) => {
   );
   return response.data;
 };
+
+// 로그아웃 API
+export const logout = async () => {
+  const response = await api.post("/api/v1/auth/logout");
+  return response.data;
+};
+
+// 회원탈퇴 API
+export const withdraw = async () => {
+  const response = await api.delete("/api/v1/users/me");
+  return response.data;
+};

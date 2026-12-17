@@ -41,6 +41,7 @@ interface MyPageProps {
   onFavorites: () => void;
   onRecommendations: () => void;
   onLogout: () => void;
+onWithdraw: () => void;
 }
 
 const gradeLabels: Record<string, string> = {
@@ -60,9 +61,10 @@ export default function MyPage({
   recommendationCount,
   onProfile,
   onRetakeSurvey,
-  onFavorites,
+   onFavorites,
   onRecommendations,
-  onLogout
+  onLogout,
+  onWithdraw
 }: MyPageProps) {
 
   const [userInfo, setUserInfo] =
@@ -434,11 +436,19 @@ export default function MyPage({
         </button>
 
         <button
-          className="mp-logout"
-          onClick={onLogout}
-        >
-          로그아웃
-        </button>
+  className="mp-logout"
+  onClick={onLogout}
+>
+  로그아웃
+</button>
+
+<button
+  className="mp-withdraw"
+  onClick={onWithdraw}
+  style={{ color: '#999', fontSize: '13px' }}
+>
+  회원탈퇴
+</button>
 
       </section>
 

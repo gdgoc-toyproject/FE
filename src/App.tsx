@@ -6,6 +6,7 @@ import Signup from './pages/Signup';
 import Login from './pages/Login';
 import OAuthCallback from './pages/OAuthCallback';
 import SocialProfile from './pages/SocialProfile';
+import { logout, withdraw } from './services/auth';
 import Survey from './pages/Survey';
 import MyPage from './pages/MyPage';
 import Favorites from './pages/Favorites';
@@ -263,7 +264,10 @@ function handleLoginSuccess() {
 }
 
   // 로그아웃 처리
-  function handleLogout() {
+  function clearLoginState() {
+  sessionStorage.removeItem('profileRequired');
+  sessionStorage.removeItem('codeVerifier');
+  sessionStorage.removeItem('rememberMe');
   sessionStorage.removeItem('accessToken');
   sessionStorage.removeItem('nickname');
 
@@ -296,11 +300,47 @@ setDetailError('');
 
    go('login');
   }
+async function handleLogout() {
+  try {
+    const result = await logout();
+
+    if (!result.success) {
+      throw new Error('로그아웃 실패');
+    }
+
+    clearLoginState();
+  } catch (error) {
+    console.error('로그아웃 실패:', error);
+    alert('로그아웃에 실패했습니다. 다시 시도해주세요.');
+  }
+}
+
+async function handleWithdraw() {
+  const confirmed = window.confirm(
+    '정말 탈퇴하시겠습니까? 모든 회원 정보와 관련 데이터가 삭제되며 복구할 수 없습니다.'
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const result = await withdraw();
+
+    if (!result.success) {
+      throw new Error('회원탈퇴 실패');
+    }
+
+    clearLoginState();
+    alert('회원탈퇴가 완료되었습니다.');
+  } catch (error) {
+    console.error('회원탈퇴 실패:', error);
+    alert('회원탈퇴에 실패했습니다. 다시 시도해주세요.');
+  }
+}
 // 인증 만료 시 자동 로그아웃
 useEffect(() => {
   function handleAuthExpired() {
-    handleLogout();
-  }
+  clearLoginState();
+}
 
   window.addEventListener('auth-expired', handleAuthExpired);
 
@@ -1889,8 +1929,9 @@ const selectedType = scores
     onRetakeSurvey={() => go('interest')}
     onFavorites={() => go('favorites')}
     onRecommendations={() => go('recommendation')}
-    onLogout={handleLogout}
-  />
+  onLogout={handleLogout}
+onWithdraw={handleWithdraw}
+/>
 )}
     
      {/* 하단 네비게이션 바 */}
