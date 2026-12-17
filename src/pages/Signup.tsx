@@ -4,7 +4,7 @@ import {
   Eye,
   EyeOff,
   Lock,
-  
+  CheckCircle2,
   X
 } from "lucide-react";
 import { signup } from "../services/auth";
@@ -28,6 +28,7 @@ export default function Signup({
   onBack,
 }: SignupProps) {
   const [email, setEmail] = useState("");
+  const [emailVerified, setEmailVerified] = useState(false);
   const [password, setPassword] = useState("");
   const [nickname, setNickname] = useState("");
   const [major, setMajor] = useState("");
@@ -146,21 +147,41 @@ export default function Signup({
           </div>
         </div>
 
-        {/* 학교 이메일 */}
-        <div className="signup-field">
-          <label htmlFor="signup-email">
-            학교 이메일
-          </label>
+       {/* 학교 이메일 */}
+<div className="signup-field">
+  <label htmlFor="signup-email">
+    학교 이메일
+  </label>
 
-          <input
-            id="signup-email"
-            type="email"
-            placeholder="학번@sungshin.ac.kr"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            autoComplete="email"
-          />
-        </div>
+  <div className="signup-email-wrap">
+    <input
+      id="signup-email"
+      type="email"
+      placeholder="학번@sungshin.ac.kr"
+      value={email}
+      onChange={(e) => {
+        setEmail(e.target.value);
+        setEmailVerified(false);
+      }}
+      autoComplete="email"
+    />
+
+    <button
+      type="button"
+      className="signup-verify-btn"
+      disabled
+    >
+      {emailVerified ? "인증 완료" : "인증하기"}
+    </button>
+  </div>
+
+  {emailVerified && (
+    <div className="signup-email-verified">
+      <CheckCircle2 size={15} />
+      <span>학교 이메일 인증이 완료됐어요</span>
+    </div>
+  )}
+</div>
 
         {/* 비밀번호 */}
         <div className="signup-field">

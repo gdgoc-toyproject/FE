@@ -2719,28 +2719,233 @@ p {
   cursor: pointer;
 }
 
-/* 메인 화면 캐릭터 크기 및 위치 */
-.phone.home .hero-animal {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: none;
-  padding: 0;
-  background: transparent;
+
+/* ===== 메인 화면 피그마 디자인 수정 ===== */
+
+.phone.home .hero {
+  background: var(--lavender);
+  border-radius: 0 0 36px 36px;
+  padding: 48px 24px 26px;
+  min-height: 0;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  overflow: hidden;
 }
 
-.phone.home .hero-animal .home-character {
+/* 상단 문항 수 */
+.phone.home .pill {
+  display: inline-block;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 메인 제목 */
+.phone.home .hero h1 {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -1.2px;
+  margin: 0;
+  color: #20212a;
+}
+
+/* 제목 아래 설명 */
+.phone.home .hero p {
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.4px;
+  color: #302638;
+  margin: 0;
+  word-break: keep-all;
+}
+
+/* 캐릭터 영역 */
+.phone.home .hero-art {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  padding: 0;
+  margin-top: 4px;
+}
+
+/* 원형 프로필 영역 */
+.phone.home .hero-animal {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 170px;
+  height: 170px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* 설문 전 기본 프로필 */
+.phone.home .home-profile-placeholder {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 1.5px dashed rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* 설문 완료 후 캐릭터 */
+.phone.home .home-character {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
-  transform: none;
   margin: 0;
 }
 
-.phone.home .hero {
-  overflow: hidden;
+/* 발표, 팀플 말풍선 */
+.phone.home .bubble {
+  position: absolute;
+  z-index: 2;
+  padding: 14px 17px;
+  border-radius: 15px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.phone.home .bubble.first {
+  right: 135px;
+  top: 20px;
+  background: #ffffff;
+  color: var(--purple);
+}
+
+.phone.home .bubble.second {
+  right: -10px;
+  top: -4px;
+  background: var(--purple);
+  color: #ffffff;
+}
+
+/* 하단 진행 단계 영역 */
+.phone.home .home-content {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.phone.home .home-content h3 {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* 진행 단계 카드 */
+.phone.home .steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.phone.home .step-card {
+  padding: 11px 9px;
+  border-radius: 18px;
+  background: var(--light);
+  gap: 7px;
+}
+
+.phone.home .step-card b {
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: -0.4px;
+  word-break: keep-all;
+}
+
+.phone.home .step-card small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* 하단 프로필 만들기 버튼 */
+.phone.home .bottom {
+  margin-top: auto;
+  padding-top: 30px;
+  gap: 10px;
+}
+
+.phone.home .bottom p {
+  font-size: 12px;
+  margin: 0;
+}
+
+.phone.home .bottom .primary {
+  min-height: 56px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 15px;
+}
+
+/* 학교 이메일 인증 영역 */
+.signup-email-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.signup-form .signup-field .signup-email-wrap input {
+  width: 100%;
+  padding-right: 95px;
+}
+
+/* 학교 이메일 인증 버튼 */
+.signup-verify-btn {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 9px 12px;
+  background: #391578;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.signup-verify-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* 학교 이메일 인증 완료 문구 */
+.signup-email-verified {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #391578;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.signup-email-verified svg {
+  flex-shrink: 0;
 }

@@ -354,7 +354,10 @@ useEffect(() => {
 
 // 마이페이지 진입 시 기존 성향 프로필 조회
 useEffect(() => {
-  if (!isLoggedIn || page !== 'mypage') return;
+  if (
+  !isLoggedIn ||
+  !['home', 'mypage', 'recommendation'].includes(page)
+) return;
 
   let active = true;
 
@@ -379,30 +382,8 @@ useEffect(() => {
   };
 }, [page, isLoggedIn]);
 
-// 마이페이지 성향 프로필 자동 조회
-useEffect(() => {
-  if (!isLoggedIn || page !== 'mypage') return;
 
-  let active = true;
 
-  async function loadMyPageProfile() {
-    try {
-      const result = await getLatestProfile();
-
-      if (active && result.success && result.data?.profileData) {
-        setProfile(result.data);
-      }
-    } catch (error) {
-      console.error('성향 프로필 조회 실패:', error);
-    }
-  }
-
-  void loadMyPageProfile();
-
-  return () => {
-    active = false;
-  };
-}, [page, isLoggedIn]);
 // 기존 추천 결과 조회
 useEffect(() => {
   if (!isLoggedIn) return;
@@ -1049,9 +1030,7 @@ const selectedType = scores
         </span>
       </div>
 
-      {isLoggedIn && (
-        <p>{nickname || '사용자'}님, 환영합니다!</p>
-      )}
+     
 
       <h1>
         나의 학습 성향
@@ -1066,18 +1045,20 @@ const selectedType = scores
       </p>
 
       <div className="hero-art">
-        <span className="bubble first">발표?</span>
+  <span className="bubble first">발표?</span>
 
-        <div className="hero-animal">
-          <img
-            src={selectedType?.image || owlImage}
-            alt={selectedType?.name || '학습 성향 캐릭터'}
-            className="home-character"
-          />
-        </div>
+  <div className="hero-animal">
+    <div className="home-profile-placeholder">
+      <span>
+        나만의 프로필을
+        <br />
+        만들어봐요!
+      </span>
+    </div>
+  </div>
 
-        <span className="bubble second">팀플!</span>
-      </div>
+  <span className="bubble second">팀플!</span>
+</div>
 
     </section>
 
@@ -1527,11 +1508,15 @@ const selectedType = scores
               </button>
             </div>
 
-            <h2>나의 학습 성향 프로필</h2>
-
+           <h2>
+  {selectedType?.name || '학습 성향 프로필이 없어요'}
+</h2>
 <div className="tags">
   {profile && styles
-    .filter(item => item.label !== '분석 결과 없음')
+  .filter(item =>
+  item.label !== '분석 결과 없음' &&
+  item.label !== '보통'
+)
     .map(item => (
       <span className="tag" key={item.id}>
         {item.label}
@@ -1592,7 +1577,7 @@ const selectedType = scores
 
         <div className="score">
           <small>적합도</small>
-          <b>{item.matchScore}%</b>
+          <b>{Math.round(item.matchScore)}%</b>
         </div>
       </div>
 
@@ -1606,11 +1591,11 @@ const selectedType = scores
 </p>
       </div>
 
-      <small className="orange">
-        ● 주의 · {item.cautions?.length
-          ? item.cautions.join(' / ')
-          : '주의사항 없음'}
-      </small>
+     {item.cautions?.length > 0 && (
+  <small className="orange">
+    ● 주의 · {item.cautions.join(' / ')}
+  </small>
+)}
     </section>
   ))}
         </main>

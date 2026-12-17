@@ -1,74 +1,87 @@
-
 import { Link } from 'react-router-dom';
-import Button from '../../components/common/Button';
-import Card from '../../components/common/Card';
-import './Home.css';
+
 
 function Home() {
   return (
-    <main className="home">
+    <>
       <section className="hero">
-        <div className="hero-content">
-          <span className="hero-label">
-            YOUR CLASS FINDER
+        <div>
+          <span className="tag">
+            약 5분 · 20개 질문
           </span>
-
-          <h1>
-            나에게 맞는 교양을
-            <br />
-            발견하다.
-          </h1>
-
-          <p>
-            나의 관심 분야와 학습 성향을 분석하고
-            <br />
-            나에게 어울리는 교양 과목을 찾아보세요.
-          </p>
-
-          <div className="hero-buttons">
-            <Link to="/survey">
-              <Button variant="primary">
-                성향 테스트 시작하기
-              </Button>
-            </Link>
-
-            <Link to="/interest">
-              <Button variant="secondary">
-                관심 분야 선택하기
-              </Button>
-            </Link>
-          </div>
         </div>
+
+        <h1>
+          나의 학습 성향
+          <br />
+          프로필 만들기
+        </h1>
+
+        <p>
+          간단한 테스트로 나의 학습 성향을 알아보고,
+          <br />
+          그 프로필로 꼭 맞는 교양 과목을 추천받아요.
+        </p>
+
+       <div className="hero-art">
+  <div className="profile-placeholder">
+    <span className="speech-bubble speech-left">
+      발표?
+    </span>
+
+    <span className="profile-placeholder-text">
+      나만의 프로필을
+      <br />
+      만들어봐요!
+    </span>
+
+    <span className="speech-bubble speech-right">
+      팀플!
+    </span>
+  </div>
+</div>
       </section>
 
-      <section className="how-it-works">
-        <div className="section-heading">
-          <span>HOW IT WORKS</span>
-          <h2>교양 과목 찾기, 어렵지 않아요.</h2>
-          <p>세 가지 단계로 나에게 맞는 교양을 찾아보세요.</p>
-        </div>
+      <main className="screen">
+        <h2>이렇게 진행돼요</h2>
 
         <div className="steps">
-          <Card className="step-card">
-            <span>01</span>
-            <h3>관심 분야 선택</h3>
-            <p>평소 관심 있었던 학문 분야를 선택해요.</p>
-          </Card>
+          <div>
+            <span>1</span>
+            <b>성향 테스트</b>
+            <small>20문항</small>
+          </div>
 
-          <Card className="step-card">
-            <span>02</span>
-            <h3>성향 테스트</h3>
-            <p>간단한 질문을 통해 나의 학습 성향을 알아봐요.</p>
-          </Card>
+          <div>
+            <span>2</span>
+            <b>학습 성향 프로필</b>
+            <small>나만의 결과</small>
+          </div>
 
-          <Card className="step-card">
-            <span>03</span>
-            <h3>맞춤 과목 추천</h3>
-            <p>분석 결과를 바탕으로 교양 과목을 추천받아요.</p>
-          </Card>
+          <div>
+            <span>3</span>
+            <b>교양 과목 추천</b>
+            <small>프로필 기반</small>
+          </div>
+
+          <div>
+            <span>4</span>
+            <b>진로 활동 추천</b>
+            <small>스펙 쌓기</small>
+          </div>
         </div>
-      </section>
-    </main>
+
+        <div className="bottom">
+          <p className="muted small">
+            대학생이라면 바로 시작할 수 있어요
+          </p>
+
+          <Link className="btn" to="/interest">
+            프로필 만들기
+          </Link>
+        </div>
+      </main>
+    </>
   );
 }
 
