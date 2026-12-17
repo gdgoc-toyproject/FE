@@ -20,6 +20,42 @@ export default function Login({
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
 
+ const handleSocialLogin = async (
+  provider: "google" | "kakao"
+) => {
+  try {
+    // 랜덤 인증 문자열 생성
+    const randomBytes = crypto.getRandomValues(
+      new Uint8Array(32)
+    );
+
+    const base64Url = (bytes: Uint8Array) =>
+      btoa(String.fromCharCode(...bytes))
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
+
+    const codeVerifier = base64Url(randomBytes);
+
+    // 인증 문자열 및 로그인 유지 여부 저장
+    sessionStorage.setItem("codeVerifier", codeVerifier);
+    sessionStorage.setItem("rememberMe", String(rememberMe));
+
+    // SHA-256 해싱
+    const hash = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(codeVerifier)
+    );
+
+    const challenge = base64Url(new Uint8Array(hash));
+
+    // 백엔드 소셜 로그인 페이지로 이동
+    window.location.href =
+      `https://unifit-api.duckdns.org/oauth2/authorization/${provider}?app_challenge=${encodeURIComponent(challenge)}`;
+  } catch {
+    setError("소셜 로그인 요청에 실패했습니다.");
+  }
+};
   const handleLogin = async () => {
     if (loading) return;
 
@@ -183,11 +219,11 @@ storage.setItem(
       </div>
 
       <div className="login-social-buttons">
-       <button
+      <button
   className="social-google"
   type="button"
   aria-label="구글 로그인"
-  disabled
+  onClick={() => void handleSocialLogin("google")}
 >
   <svg viewBox="0 0 48 48" width="25" height="25">
     <path
@@ -212,7 +248,7 @@ storage.setItem(
   className="social-kakao"
   type="button"
   aria-label="카카오 로그인"
-  disabled
+  onClick={() => void handleSocialLogin("kakao")}
 >
   <svg viewBox="0 0 32 32" width="27" height="27">
     <path

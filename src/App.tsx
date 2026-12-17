@@ -4,6 +4,8 @@ import { House, BookOpen, Heart, UserRound } from 'lucide-react';
 import './App.css';
 import Signup from './pages/Signup';
 import Login from './pages/Login';
+import OAuthCallback from './pages/OAuthCallback';
+import SocialProfile from './pages/SocialProfile';
 import Survey from './pages/Survey';
 import MyPage from './pages/MyPage';
 import Favorites from './pages/Favorites';
@@ -77,12 +79,24 @@ function Animal({ name }: { name: string }) {
 }
 
 function App() {
-const [page, setPage] = useState(
-  sessionStorage.getItem('accessToken') ||
-  localStorage.getItem('accessToken')
-    ? 'home'
-    : 'login'
-);
+const [page, setPage] = useState(() => {
+  if (window.location.pathname === '/oauth/callback') {
+    return 'oauthCallback';
+  }
+
+  const accessToken =
+    sessionStorage.getItem('accessToken') ||
+    localStorage.getItem('accessToken');
+
+  if (
+    accessToken &&
+    sessionStorage.getItem('profileRequired') === 'true'
+  ) {
+    return 'socialProfile';
+  }
+
+  return accessToken ? 'home' : 'login';
+});
   const [detailBackPage, setDetailBackPage] =
   useState<'recommendation' | 'favorites'>('recommendation');
 
@@ -942,6 +956,31 @@ const selectedType = scores
   return (
     <div className={`phone ${page}`}>
 
+    {/* 소셜 로그인 콜백 화면 */}
+{page === 'oauthCallback' && (
+  <OAuthCallback
+    onSuccess={() => {
+      sessionStorage.removeItem('profileRequired');
+      window.history.replaceState(null, '', '/');
+      handleLoginSuccess();
+    }}
+    onProfileRequired={() => {
+      sessionStorage.setItem('profileRequired', 'true');
+      window.history.replaceState(null, '', '/');
+      go('socialProfile');
+    }}
+  />
+)}
+
+{/* 소셜 로그인 추가 정보 입력 화면 */}
+{page === 'socialProfile' && (
+  <SocialProfile
+    onSuccess={() => {
+      sessionStorage.removeItem('profileRequired');
+      handleLoginSuccess();
+    }}
+  />
+)}
       {/* 로그인 화면 */}
       {page === 'login' && (
         <Login
