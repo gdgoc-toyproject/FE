@@ -3896,3 +3896,31 @@ p {
 .favorite-snackbar .notice-snackbar {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 }
+
+/* 마이페이지 내 정보 디자인 보정 */
+.mypage-figma .mypage-info {
+  gap: 0;
+  padding: 20px;
+}
+
+.mypage-figma .mypage-info-header {
+  margin-bottom: 8px;
+}
+
+.mypage-figma .mypage-info-row {
+  min-height: 51px;
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+.mypage-figma .mypage-info-row:last-child {
+  min-height: 44px;
+  padding-bottom: 0;
+}
+
+.mypage-figma .mypage-info-row .mypage-email {
+  color: #391578;
+  font-size: 14px;
+  font-weight: 700;
+  padding-right: 24px;
+}

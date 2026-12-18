@@ -347,11 +347,11 @@ export default function MyPage({
         </div>
 
         <div className="mypage-info-row">
-          <span>학교 이메일</span>
-          <b className="mypage-email">
-            {userInfo?.email || '—'}
-          </b>
-        </div>
+  <span>학교 이메일</span>
+  <b className="mypage-email">
+  {userInfo?.email ? '인증 완료' : '—'}
+</b>
+</div>
 
       </section>
 
