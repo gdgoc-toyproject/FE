@@ -247,10 +247,21 @@ const [, setSections] = useState<{
   updatedAt: string;
 }[]>([]);
 
-  function go(next: string) {
-    setPage(next);
-    window.scrollTo(0, 0);
+  const [favoriteBackPage, setFavoriteBackPage] =
+  useState('home');
+
+function go(next: string) {
+  if (
+    next === 'favorites' &&
+    page !== 'favorites' &&
+    page !== 'detail'
+  ) {
+    setFavoriteBackPage(page);
   }
+
+  setPage(next);
+  window.scrollTo(0, 0);
+}
 
   // 프로필 만들기 버튼
    async function loadLatestProfile() {
@@ -2053,7 +2064,11 @@ return (
       )}
     {/* 관심 과목 페이지 */}
 {page === 'favorites' && isLoggedIn && (
-  <Favorites onCourseClick={handleCourseClick} />
+ <Favorites
+  onCourseClick={handleCourseClick}
+  recommendations={recommendedCourses}
+  onBack={() => go(favoriteBackPage)}
+/>
 )}
      {/* 마이페이지 */}
 {page === 'mypage' && isLoggedIn && (

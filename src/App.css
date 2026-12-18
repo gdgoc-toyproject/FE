@@ -3924,3 +3924,391 @@ p {
   font-weight: 700;
   padding-right: 24px;
 }
+
+/* ===== 관심 과목 Figma 디자인 ===== */
+
+.phone .favorites-figma {
+  background: #f4f5f9;
+  padding: 16px 16px 32px;
+  gap: 14px;
+  box-sizing: border-box;
+}
+
+/* 상단 헤더 */
+.favorites-figma .fav-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+}
+
+.fav-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #20212a;
+}
+
+/* 수강신청 준비 현황 */
+.fav-summary {
+  background: #391578;
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 18px 20px;
+}
+
+.fav-summary-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #e2c9f5;
+  margin-bottom: 16px;
+}
+
+.fav-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.fav-summary-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fav-summary-stats strong {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.fav-summary-stats small {
+  font-size: 12px;
+  color: #e2c9f5;
+}
+
+.fav-summary-stats > div:last-child strong {
+  color: #ffb477;
+}
+
+/* 관심 과목 목록 */
+.fav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 개별 관심 과목 카드 */
+.fav-course-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 20px;
+  gap: 8px;
+  box-shadow: 0 4px 12px #21143e06;
+}
+
+/* 과목 이름과 하트 */
+.fav-course-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.fav-course-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #20212a;
+  cursor: pointer;
+}
+
+.fav-heart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 4px;
+  color: #391578;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* 교수명 및 분반 */
+.fav-course-meta {
+  font-size: 13px;
+  color: #85858d;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* 관심 취소 및 상세 보기 버튼 */
+.fav-course-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.fav-course-actions button {
+  min-height: 44px;
+  border-radius: 11px;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fav-cancel {
+  background: #f0e2fa;
+  color: #391578;
+}
+
+.fav-detail {
+  background: #391578;
+  color: #ffffff;
+}
+
+/* 하단 안내 문구 */
+.fav-guide {
+  margin: 0;
+  font-size: 12px;
+  color: #a1a1aa;
+  line-height: 1.6;
+}
+
+.fav-empty {
+  text-align: center;
+  padding: 40px 0;
+  color: #92929e;
+  font-size: 14px;
+}
+
+/* 관심 과목 정렬 버튼 */
+.fav-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fav-sort button {
+  border: 1px solid #eeeeee;
+  background: #ffffff;
+  color: #74747e;
+  border-radius: 20px;
+  padding: 8px 13px;
+  font-family: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.fav-sort button.active {
+  background: #20212a;
+  color: #ffffff;
+  border-color: #20212a;
+  font-weight: 700;
+}
+
+.fav-sort button:disabled {
+  cursor: default;
+}
+
+.fav-course-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fav-match-tag {
+  background: #f0e2fa;
+  color: #391578;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* 관심 과목 취소 되돌리기 알림 */
+.fav-undo-toast {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 358px;
+  background: #292733;
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  z-index: 1000;
+}
+
+.fav-undo-toast span {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.fav-undo-toast button {
+  background: transparent;
+  border: none;
+  color: #d2a9ef;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* 관심 과목 상단 헤더 */
+.favorites-figma .fav-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+}
+
+.fav-back {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #20212a;
+  padding: 0;
+  cursor: pointer;
+}
+
+.fav-header h2 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* 관심 과목 편집 버튼 */
+.fav-edit {
+  position: absolute;
+  right: 0;
+  background: transparent;
+  border: none;
+  color: #74747e;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.fav-edit:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* 관심 과목 편집 모드 */
+.fav-edit-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 2px;
+}
+
+/* 체크박스 */
+.fav-checkbox {
+  width: 19px;
+  height: 19px;
+  accent-color: #391578;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* 전체 선택 버튼 */
+.fav-select-all {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #74747e;
+  cursor: pointer;
+}
+
+/* 선택 과목 삭제 버튼 */
+.fav-batch-delete {
+  background: #391578;
+  color: #ffffff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fav-batch-delete:disabled {
+  background: #e4e4e9;
+  color: #9999a3;
+  cursor: default;
+}
+
+/* 관심 과목 편집 모드 */
+.fav-edit-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 2px;
+}
+
+/* 체크박스 */
+.fav-checkbox {
+  width: 19px;
+  height: 19px;
+  accent-color: #391578;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* 전체 선택 버튼 */
+.fav-select-all {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #74747e;
+  cursor: pointer;
+}
+
+/* 선택 과목 삭제 버튼 */
+.fav-batch-delete {
+  background: #391578;
+  color: #ffffff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fav-batch-delete:disabled {
+  background: #e4e4e9;
+  color: #9999a3;
+  cursor: default;
+}
