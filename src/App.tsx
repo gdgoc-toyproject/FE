@@ -188,10 +188,15 @@ const [recommendationLoading, setRecommendationLoading] = useState(false);
 const [recommendationError, setRecommendationError] = useState('');
 const [selectedCourse, setSelectedCourse] =
   useState<(typeof recommendedCourses)[number] | Favorite | null>(null);
-  const selectedRecommendation =
-  selectedCourse && 'matchScore' in selectedCourse
+const selectedRecommendation = selectedCourse
+  ? 'matchScore' in selectedCourse
     ? selectedCourse
-    : null;
+    : recommendedCourses.find(
+        item =>
+          item.courseId === selectedCourse.courseId &&
+          item.sectionId === selectedCourse.sectionId
+      ) ?? null
+  : null;
 const [courseDetail, setCourseDetail] = useState<{
   courseId: number;
   courseCode: string;
@@ -791,6 +796,8 @@ async function handleCourseClick(
   setDetailBackPage(
   page === 'favorites' ? 'favorites' : 'recommendation'
 );
+  console.log('선택한 과목 데이터:', item);
+setSelectedCourse(item);
   setSelectedCourse(item);
   setCourseDetail(null);
   setSections([]);
