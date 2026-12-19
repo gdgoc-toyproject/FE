@@ -4340,3 +4340,67 @@ p {
   min-width: 0;
   white-space: nowrap;
 }
+
+/* 이메일 인증번호 입력 영역 */
+.signup-code-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.signup-code-wrap input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 12px 65px 12px 14px;
+  border: 1px solid #E5E5EA;
+  border-radius: 10px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+/* 인증번호 남은 시간 */
+.signup-code-timer {
+  position: absolute;
+  right: 88px;
+  color: #E34B4B;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 인증번호 확인 버튼 */
+.signup-code-wrap .signup-verify-btn {
+  position: static;
+  transform: none;
+  flex-shrink: 0;
+  width: 72px;
+  height: 48px;
+  border: none;
+  border-radius: 10px;
+  background: #391578;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.signup-verify-btn:disabled {
+  background: #F0EAF6;
+  color: #92929E;
+  cursor: default;
+}
+
+.login-forgot-password {
+  background: transparent;
+  border: none;
+  color: #9276B5;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+

@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { House, BookOpen, Heart, UserRound } from 'lucide-react';
 import './App.css';
 import Signup from './pages/Signup';
+import ResetPassword from "./pages/ResetPassword";
 import Login from './pages/Login';
 import OAuthCallback from './pages/OAuthCallback';
 import SocialProfile from './pages/SocialProfile';
@@ -1148,11 +1149,12 @@ return (
         <Login
           onSuccess={handleLoginSuccess}
           onSignup={() => go('signup')}
+          onResetPassword={() => go('resetPassword')}
           onBack={() => go('home')}
         />
       )}
 
-      {/* 회원가입 화면 */}
+           {/* 회원가입 화면 */}
       {page === 'signup' && (
         <Signup
           onSuccess={() => go('login')}
@@ -1160,7 +1162,15 @@ return (
         />
       )}
 
-     {/* 01 메인 화면 */}
+      {/* 비밀번호 재설정 화면 */}
+      {page === 'resetPassword' && (
+        <ResetPassword
+          onBack={() => go('login')}
+          onSuccess={() => clearLoginState()}
+        />
+      )}
+
+      {/* 01 메인 화면 */}
 {page === 'home' && (
   <>
     <section className="hero">
