@@ -4312,3 +4312,31 @@ p {
   color: #9999a3;
   cursor: default;
 }
+
+/* 수강신청 준비 현황 2열 배치 */
+.fav-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+}
+
+.fav-summary-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+}
+
+/* 정렬 버튼 3개 균등 배치 */
+.fav-sort {
+  display: flex;
+  gap: 8px;
+}
+
+.fav-sort > button {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}

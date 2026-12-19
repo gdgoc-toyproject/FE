@@ -249,32 +249,27 @@ return (
   </button>
 </header>
     {/* 수강신청 준비 현황 */}
-    <section className="fav-summary">
-      <div className="fav-summary-header">
-        <span>수강신청 준비 현황</span>
-      </div>
+<section className="fav-summary">
+  <div className="fav-summary-header">
+    <span>수강신청 준비 현황</span>
+  </div>
 
-      <div className="fav-summary-stats">
-        <div>
-          <strong>{favorites.length}개</strong>
-          <small>담은 과목</small>
-        </div>
-<div>
-  <strong>
-    {!loading && !error && hasAllCredits
-      ? `${totalCredits}학점`
-      : '—'}
-  </strong>
-  <small>총 학점</small>
-</div>
+  <div className="fav-summary-stats">
+    <div>
+      <strong>{favorites.length}개</strong>
+      <small>담은 과목</small>
+    </div>
 
-        <div>
-          <strong>—</strong>
-          <small>시간 겹침</small>
-        </div>
-      </div>
-    </section>
-
+    <div>
+      <strong>
+        {!loading && !error && hasAllCredits
+          ? `${totalCredits}학점`
+          : '—'}
+      </strong>
+      <small>총 학점</small>
+    </div>
+  </div>
+</section>
    
    <div className="fav-sort">
  <button
@@ -298,7 +293,7 @@ return (
     학점순
   </button>
 
-  <button disabled>요일순</button>
+  
 </div>
    
    {isEditing && favorites.length > 0 && (
