@@ -1255,15 +1255,15 @@ return (
 )}
 
       {/* 02 관심 분야 선택 */}
-      {page === 'interest' && (
-        <main className="screen">
+    {page === 'interest' && (
+  <main className="screen interest-screen">
           <header className="nav">
-            <button
-              disabled={interestSaving}
-              onClick={() => go('home')}
-            >
-              ‹
-            </button>
+<button
+  disabled={interestSaving}
+  onClick={() => go(profile ? 'result' : 'home')}
+>
+  ‹
+</button>
 
             <button
               className="skip"
@@ -1278,7 +1278,7 @@ return (
             <i style={{ width: '40%' }} />
           </div>
 
-          <div className="step-label">STEP 1 / 3</div>
+          
 
           <h1>
             어떤 분야에
@@ -1433,11 +1433,8 @@ return (
 
     <div className="learning-header">
       <div className="learning-nav">
-        <button onClick={() => go('home')}>‹</button>
-       <div className="learning-nav">
   <button onClick={() => go('home')}>‹</button>
 </div>
-      </div>
 
       <p>테스트 결과</p>
       <h2>나의 학습 성향 프로필</h2>

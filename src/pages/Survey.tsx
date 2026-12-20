@@ -190,7 +190,7 @@ export default function Survey({
 
   if (step === "avoidances") {
     return (
-      <main className="screen">
+     <main className="screen survey-screen">
         <header className="nav">
           <button
             disabled={loading}
@@ -295,7 +295,7 @@ export default function Survey({
       : weightOptions;
 
   return (
-    <main className="screen">
+    <main className="screen survey-screen">
       <header className="nav">
         <button onClick={previousQuestion}>
           ‹

@@ -4540,3 +4540,36 @@ p {
   flex-shrink: 0;
   display: block;
 }
+
+/* 학습 성향 결과 페이지 뒤로가기 크기 통일 */
+.learning-header .learning-nav > button {
+  font-size: 30px;
+  line-height: 1;
+}
+
+/* 성향 테스트 안내 문구 여백 조정 */
+.survey-screen > .question-title,
+.survey-screen > h1 {
+  margin-bottom: 4px;
+}
+
+.survey-screen > p.muted {
+  margin: 4px 0;
+}
+
+.survey-screen > .options {
+  margin-top: 10px;
+}
+
+/* 관심 분야 선택 화면 여백 조정 */
+.interest-screen > h1 {
+  margin-bottom: 4px;
+}
+
+.interest-screen > p.muted {
+  margin: 4px 0;
+}
+
+.interest-screen > .chips {
+  margin-top: 10px;
+}
