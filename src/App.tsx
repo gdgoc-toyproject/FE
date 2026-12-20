@@ -1202,22 +1202,20 @@ return (
         그 프로필로 꼭 맞는 교양 과목을 추천받아요.
       </p>
 
-      <div className="hero-art">
+    
+<div className="hero-art">
   <span className="bubble first">발표?</span>
 
   <div className="hero-animal">
     <div className="home-profile-placeholder">
-      <span>
-        나만의 프로필을
-        <br />
-        만들어봐요!
-      </span>
+      <div className="home-profile-symbol" />
     </div>
   </div>
 
+  <span className="home-profile-question">?</span>
+
   <span className="bubble second">팀플!</span>
 </div>
-
     </section>
 
     <section className="home-content">

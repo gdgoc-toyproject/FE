@@ -2,7 +2,7 @@ import {
   ChevronRight,
   Pencil,
   Lock,
-  Sun
+  
 } from 'lucide-react';
 
 import { useState, useEffect } from 'react';
@@ -187,13 +187,6 @@ export default function MyPage({
       <header className="mypage-header">
         <h2>마이페이지</h2>
 
-        <button
-          className="mp-theme"
-          aria-label="화면 테마 설정"
-          disabled
-        >
-          <Sun size={22} />
-        </button>
       </header>
 
       {/* 사용자 정보 카드 */}
