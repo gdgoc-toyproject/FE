@@ -4511,3 +4511,32 @@ p {
 .course-detail .course-detail-nav button:first-child {
   transform: translateX(-10px);
 }
+
+/* 홈 화면 로고 */
+.phone.home .hero {
+  position: relative;
+}
+
+.home-brand-icon {
+  position: absolute;
+  top: 12px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px #39157820;
+}
+
+.home-brand-icon img {
+  width: 120%;
+  height: 120%;
+  max-width: none;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+}

@@ -18,6 +18,7 @@ import beeImage from './assets/bee.png';
 import parrotImage from './assets/parrot.png';
 import beaverImage from './assets/beaver.png';
 import cheetahImage from './assets/cheetah.png';
+
 import {
   getInterests,
   updateInterests
@@ -1181,6 +1182,7 @@ return (
 {page === 'home' && (
   <>
     <section className="hero">
+     
 
       <div className="between">
         <span className="pill">
