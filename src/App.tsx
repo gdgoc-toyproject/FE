@@ -190,14 +190,17 @@ const [recommendationError, setRecommendationError] = useState('');
 const [selectedCourse, setSelectedCourse] =
   useState<(typeof recommendedCourses)[number] | Favorite | null>(null);
 const selectedRecommendation = selectedCourse
-  ? 'matchScore' in selectedCourse
-    ? selectedCourse
-    : recommendedCourses.find(
+  ? detailBackPage === 'favorites'
+    ? recommendedCourses.find(
         item =>
           item.courseId === selectedCourse.courseId &&
           item.sectionId === selectedCourse.sectionId
       ) ?? null
+    : 'matchScore' in selectedCourse
+      ? selectedCourse
+      : null
   : null;
+
 const [courseDetail, setCourseDetail] = useState<{
   courseId: number;
   courseCode: string;
@@ -433,9 +436,13 @@ useEffect(() => {
 useEffect(() => {
   if (!isLoggedIn) return;
 
-  if (page === 'recommendation' || page === 'mypage') {
-    void loadLatestRecommendation();
-  }
+ if (
+  page === 'recommendation' ||
+  page === 'mypage' ||
+  page === 'favorites'
+) {
+  void loadLatestRecommendation();
+}
 }, [page, isLoggedIn]);
 
 // 기존 관심 과목 불러오기
